@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
+import re
 import subprocess
 import tempfile
 import unittest
 
+import atlas_crap_delta
 from atlas_crap_delta.ast_sieve import sieve_directory, strip_python_source
 from atlas_crap_delta.crap_filter import naive_grep_baseline_dir, scan_directory
 from atlas_crap_delta.crap_generator import evaluate_detector_on_mutations
+from atlas_crap_delta.three_checkpoint import THREE_CHECKPOINT_SCHEMA
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -131,6 +135,104 @@ class TestAtlasCrapDeltaKit(unittest.TestCase):
             self.assertEqual(rep["t1_alpha_unique_funcs"], 2)  # ok==alpha collapsed!
             self.assertEqual(len(rep["drift_outliers_1_of_n"]), 1)
             self.assertEqual(rep["drift_outliers_1_of_n"][0]["func_name"], "repeat_kv")
+
+    def test_05_version_matches_pyproject(self) -> None:
+        toml_txt = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        m = re.search(r'^version\s*=\s*"([^"]+)"', toml_txt, re.M)
+        self.assertIsNotNone(m)
+        assert m is not None
+        self.assertEqual(atlas_crap_delta.__version__, m.group(1))
+        self.assertEqual(atlas_crap_delta.__version__, "0.2.0")
+
+    def test_06_three_checkpoint_46repo_evidence_schema_and_arithmetic(self) -> None:
+        ev_path = REPO_ROOT / "evidence" / "three_checkpoint_46repo_delta.json"
+        self.assertTrue(ev_path.is_file(), f"Missing evidence artifact: {ev_path}")
+        raw = ev_path.read_text(encoding="utf-8")
+        # Strictly zero host-path leaks
+        self.assertIsNone(
+            re.search(r"/(?:home|Users)/[A-Za-z0-9._-]+|/mnt/(?:nvme|storage[0-9a-zA-Z_-]*)", raw),
+            "Host path leak detected in three_checkpoint_46repo_delta.json",
+        )
+        data = json.loads(raw)
+        self.assertEqual(data["schema"], THREE_CHECKPOINT_SCHEMA)
+        self.assertFalse(data["certifies_zero_unknowns"])
+
+        repos = data["repos"]
+        scope = data["scope"]
+        t0 = data["checkpoint_t0_initial_blind_audit"]
+        t1 = data["checkpoint_t1_post_remediation"]
+        t2 = data["checkpoint_t2_post_phase2_decomposition"]
+        batches = data["batch_summary"]
+        tools = data["harvested_atomic_tools_inventory"]
+
+        # Cohort completeness
+        self.assertEqual(scope["n_repos"], 46)
+        self.assertEqual(len(repos), 46)
+        self.assertEqual(len({r["repo"] for r in repos}), 46)
+        self.assertEqual(len(batches), 9)
+        self.assertEqual(sum(b["n_repos"] for b in batches), 46)
+        self.assertEqual(scope["all_t1_push_cleared"], 46)
+        self.assertEqual(scope["all_t2_push_cleared"], 46)
+
+        # Checkpoint t=0 -> t=1 -> t=2 blind-audit arithmetic
+        self.assertEqual(t0["blind_audit_fail_findings"], sum(r["t0_blind_fails"] for r in repos))
+        self.assertEqual(t0["blind_audit_warn_findings"], sum(r["t0_blind_warns"] for r in repos))
+        self.assertEqual(
+            t0["repos_with_fail"] + t0["repos_with_warn_only"] + t0["repos_pass"],
+            46,
+        )
+        self.assertEqual(t1["blind_reaudit_fail_findings"], 0)
+        self.assertEqual(t1["fail_elimination_pct"], 100.0)
+        self.assertEqual(t2["blind_reaudit_fail_findings"], 0)
+        self.assertEqual(t2["blind_reaudit_warn_findings"], sum(r["t2_blind_warns"] for r in repos))
+
+        # Classification & live k=0 t=2 zero writable FAILs invariant
+        cls = t2["classification"]
+        self.assertEqual(cls["pushed_down"] + cls["already_minimal_atomic"], 46)
+        self.assertEqual(cls["full_pushdown"] + cls["targeted_micro_pushdown"], cls["pushed_down"])
+        self.assertEqual(cls["pushed_down"], sum(1 for r in repos if r["classification"] == "PUSHED_DOWN"))
+        self.assertEqual(cls["already_minimal_atomic"], sum(1 for r in repos if r["classification"] == "ALREADY_MINIMAL_ATOMIC"))
+
+        live_t2 = t2["live_k0_scan_t2"]
+        self.assertEqual(live_t2["writable_fail_findings"], 0)
+        self.assertEqual(live_t2["writable_fail_repos"], 0)
+        self.assertEqual(
+            live_t2["preexisting_sealed_0444_fail_findings"],
+            sum(r["k0_scan_t2"]["sealed_0444_fail_count"] for r in repos),
+        )
+        self.assertEqual(live_t2["warn_findings"], sum(r["k0_scan_t2"]["warn_count"] for r in repos))
+
+        # AST sieve t=1 -> t=2 delta arithmetic
+        sv1 = t1["ast_sieve_t1"]
+        sv2 = t2["ast_sieve_t2"]
+        svd = t2["ast_sieve_delta_t1_to_t2"]
+        self.assertEqual(sv1["t0_exact_dup_funcs"], sum(r["sieve_t1"]["t0_exact_dup_funcs"] for r in repos))
+        self.assertEqual(sv2["t0_exact_dup_funcs"], sum(r["sieve_t2"]["t0_exact_dup_funcs"] for r in repos))
+        self.assertEqual(svd["t0_exact_dup_funcs"], sv2["t0_exact_dup_funcs"] - sv1["t0_exact_dup_funcs"])
+        self.assertEqual(svd["t1_alpha_dup_funcs"], sv2["t1_alpha_dup_funcs"] - sv1["t1_alpha_dup_funcs"])
+        self.assertEqual(svd["drift_outliers_1_of_n"], sv2["drift_outliers_1_of_n"] - sv1["drift_outliers_1_of_n"])
+        self.assertEqual(svd["raw_loc"], sv2["raw_loc"] - sv1["raw_loc"])
+        self.assertLess(svd["t0_exact_dup_funcs"], 0)
+        self.assertEqual(sv2["drift_outliers_1_of_n"], 0)
+
+        # Batch summary consistency
+        self.assertEqual(sum(b["t0_blind_fails"] for b in batches), t0["blind_audit_fail_findings"])
+        self.assertEqual(sum(b["t2_writable_k0_fails"] for b in batches), 0)
+        self.assertEqual(sum(b["sieve_exact_dup_delta"] for b in batches), svd["t0_exact_dup_funcs"])
+
+        # Harvested atomic tools inventory consistency
+        self.assertEqual(
+            tools["total_tools"],
+            sum(len(v) for v in tools["tools_by_tier"].values()),
+        )
+        for tier, cnt in tools["counts_by_tier"].items():
+            self.assertEqual(cnt, len(tools["tools_by_tier"][tier]))
+            self.assertGreater(cnt, 0)
+
+        # Self-package AST sieve invariant: 0 exact & 0 alpha duplicate functions
+        pkg_sieve = sieve_directory(REPO_ROOT / "atlas_crap_delta")
+        self.assertEqual(pkg_sieve["t0_exact_dup_funcs"], 0)
+        self.assertEqual(pkg_sieve["t1_alpha_dup_funcs"], 0)
 
 
 if __name__ == "__main__":

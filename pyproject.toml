@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atlas-crap-delta-kit"
-version = "0.1.0"
-description = "From-zero pure-stdlib PVF-World k=0 crap filter, paired Before/After delta measurer, and reversed-diff mutation generator."
+version = "0.2.0"
+description = "From-zero pure-stdlib PVF-World k=0 crap filter, T0/T1 AST sieve, 3-checkpoint (t0->t1->t2) delta compiler, and reversed-diff mutation generator."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"

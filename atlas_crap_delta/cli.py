@@ -11,6 +11,7 @@ from .ast_sieve import sieve_directory
 from .crap_filter import scan_directory
 from .crap_generator import evaluate_detector_on_mutations
 from .delta_corpus import evaluate_paired_repos, load_paired_records_from_audit_dir
+from .three_checkpoint import compile_three_checkpoint_report
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -34,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
     p_bench = sub.add_parser("benchmark", help="Evaluate Before->After paired repo delta across DEV and HELD_OUT splits.")
     p_bench.add_argument("--audit-dir", type=pathlib.Path, required=True)
     p_bench.add_argument("--out", type=pathlib.Path, default=None)
+
+    p_3ckpt = sub.add_parser("three-checkpoint", help="Compile 3-checkpoint (t0->t1->t2) org-wide empirical delta report across D1..D9.")
+    p_3ckpt.add_argument("--audit-dir", type=pathlib.Path, required=True)
+    p_3ckpt.add_argument("--out", type=pathlib.Path, default=None)
 
     p_mut = sub.add_parser("mutate", help="Run reversed-diff real-history mutation test (new_sha -> old_sha) in sandbox.")
     p_mut.add_argument("--repo", type=pathlib.Path, required=True)
@@ -65,6 +70,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "benchmark":
         recs = load_paired_records_from_audit_dir(args.audit_dir)
         rep = evaluate_paired_repos(recs)
+        txt = json.dumps(rep, indent=2) + "\n"
+        if args.out is not None:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(txt, encoding="utf-8")
+        print(txt)
+        return 0
+
+    if args.cmd == "three-checkpoint":
+        rep = compile_three_checkpoint_report(args.audit_dir)
         txt = json.dumps(rep, indent=2) + "\n"
         if args.out is not None:
             args.out.parent.mkdir(parents=True, exist_ok=True)

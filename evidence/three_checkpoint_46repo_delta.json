@@ -1,0 +1,6074 @@
+{
+  "schema": "atlas_three_checkpoint_delta_report/v1",
+  "certifies_zero_unknowns": false,
+  "scope": {
+    "org_inventory_total_repos": 214,
+    "org_blind_audited_unique": 214,
+    "org_initial_totals": {
+      "FAIL": 132,
+      "WARN": 61,
+      "PASS": 21
+    },
+    "org_local_initial_totals": {
+      "total": 110,
+      "FAIL": 55,
+      "WARN": 38,
+      "PASS": 17
+    },
+    "org_remote_initial_totals": {
+      "total": 104,
+      "WARN": 23,
+      "FAIL": 77,
+      "PASS": 4
+    },
+    "phase2_batches": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9"
+    ],
+    "n_repos": 46,
+    "all_t1_push_cleared": 46,
+    "all_t2_push_cleared": 46
+  },
+  "checkpoint_t0_initial_blind_audit": {
+    "repos_with_fail": 43,
+    "repos_with_warn_only": 3,
+    "repos_pass": 0,
+    "blind_audit_fail_findings": 79,
+    "blind_audit_warn_findings": 91,
+    "k0_scan_fail_findings": 14,
+    "k0_scan_warn_findings": 42,
+    "k0_scan_repos_with_any": 18,
+    "naive_grep_flagged_repos": 35,
+    "mechanical_vs_semantic_frontier": {
+      "prior_fail_repos": 43,
+      "k0_mechanical_detected_fail_repos": 17,
+      "semantic_only_fail_repos": 26,
+      "mechanical_share": 0.3953,
+      "semantic_frontier_share": 0.6047
+    }
+  },
+  "checkpoint_t1_post_remediation": {
+    "blind_reaudit_fail_findings": 0,
+    "blind_reaudit_warn_findings": 5,
+    "fail_elimination_pct": 100.0,
+    "push_cleared_repos": 46,
+    "git_delta_t0_to_t1": {
+      "files_changed": 290,
+      "insertions": 6794,
+      "deletions": 1085,
+      "net_lines": 5709
+    },
+    "k0_scan_fail_findings": 4,
+    "k0_scan_warn_findings": 5,
+    "naive_grep_flagged_repos_fpr": 0.6739,
+    "ast_sieve_t1": {
+      "py_files": 248,
+      "raw_loc": 76439,
+      "raw_bytes": 3210070,
+      "stripped_loc": 36569,
+      "stripped_bytes": 2381874,
+      "nontrivial_funcs": 1577,
+      "t0_exact_unique_funcs": 1532,
+      "t0_exact_dup_funcs": 45,
+      "t1_alpha_unique_funcs": 1529,
+      "t1_alpha_dup_funcs": 48,
+      "drift_outliers_1_of_n": 2
+    }
+  },
+  "checkpoint_t2_post_phase2_decomposition": {
+    "blind_reaudit_fail_findings": 0,
+    "blind_reaudit_warn_findings": 11,
+    "push_cleared_repos": 46,
+    "classification": {
+      "pushed_down": 37,
+      "full_pushdown": 34,
+      "targeted_micro_pushdown": 3,
+      "already_minimal_atomic": 9
+    },
+    "live_k0_scan_t2": {
+      "writable_fail_findings": 0,
+      "writable_fail_repos": 0,
+      "preexisting_sealed_0444_fail_findings": 4,
+      "warn_findings": 1,
+      "mean_wall_ms": 36.254,
+      "max_wall_ms": 330.418
+    },
+    "git_delta_t1_to_t2": {
+      "files_changed": 187,
+      "insertions": 14192,
+      "deletions": 4401,
+      "net_lines": 9791
+    },
+    "ast_sieve_t2": {
+      "py_files": 251,
+      "raw_loc": 75706,
+      "raw_bytes": 3166922,
+      "stripped_loc": 35817,
+      "stripped_bytes": 2338470,
+      "nontrivial_funcs": 1568,
+      "t0_exact_unique_funcs": 1567,
+      "t0_exact_dup_funcs": 1,
+      "t1_alpha_unique_funcs": 1565,
+      "t1_alpha_dup_funcs": 3,
+      "drift_outliers_1_of_n": 0
+    },
+    "ast_sieve_delta_t1_to_t2": {
+      "py_files": 3,
+      "raw_loc": -733,
+      "raw_bytes": -43148,
+      "t0_exact_dup_funcs": -44,
+      "t0_exact_dup_reduction_pct": 97.78,
+      "t1_alpha_dup_funcs": -45,
+      "t1_alpha_dup_reduction_pct": 93.75,
+      "drift_outliers_1_of_n": -2,
+      "cuda_dup_loc_delta_hutter": -377
+    },
+    "substrate_module_tier_totals": {
+      "T0_VL_EXACT": 86,
+      "T1_NGRAM_LUT": 25,
+      "T2_LOW_LEVEL_KERNEL": 174,
+      "T3_MINIMAL_NEURAL_RESIDUAL": 6
+    },
+    "verified_highlights": [
+      {
+        "repo": "dickes-switch",
+        "batch": "D4",
+        "tier_transition": "T2 -> T1_NGRAM_LUT",
+        "metric": "pwo_stagger_pruner (n=9) 9-bit bitmask DAG topological automaton",
+        "t1_value": "289.854 ms",
+        "t2_value": "0.128 ms",
+        "speedup_x": 2265.5,
+        "parity": "bit-exact PWOPruneReport across 6 test cases"
+      },
+      {
+        "repo": "response-belief-geometry-layer0",
+        "batch": "D9",
+        "tier_transition": "T2 Python -> T2 C99 + T1 LUT",
+        "metric": "op_bayes_bdmsm_update 100k ticks (C99 13.0 ns/tick vs Python)",
+        "t1_value": "369.24 ms",
+        "t2_value": "1.30 ms (13.0 ns/tick)",
+        "speedup_x": 284.0,
+        "parity": "exact BG-T1..BG-T4 parity; C99 Toggle-OFF=0.0, max_simplex_err=2.22e-16"
+      },
+      {
+        "repo": "platonic-ants",
+        "batch": "D3",
+        "tier_transition": "T3 -> T0_VL_EXACT",
+        "metric": "PlatonicAnt.forward_residual Toggle-OFF=0.0 zero-FLOP bypass",
+        "t1_value": "0.5743 ms",
+        "t2_value": "0.0051 ms",
+        "speedup_x": 112.6,
+        "parity": "max_abs_diff=0.0"
+      },
+      {
+        "repo": "1-bit-palooza",
+        "batch": "D7",
+        "tier_transition": "T2 Python -> T1 LUT + C99 microkernel",
+        "metric": "UTF-8 4x256 LUT scan (57 kB) & rANS encode (65,536 syms)",
+        "t1_value": "4.249 ms UTF-8 / 10.663 ms rANS enc",
+        "t2_value": "0.0896 ms UTF-8 / 0.2515 ms rANS enc",
+        "speedup_x": 47.4,
+        "secondary_speedup_x": 42.4,
+        "parity": "0-bit exact blob & SHA-256 parity across all 4 seams"
+      },
+      {
+        "repo": "era-02-axial-classical",
+        "batch": "D9",
+        "tier_transition": "T2 O(m^2*d) -> T2 O(m*d)",
+        "metric": "loto_kaleidoscope_gain algebraic total-sum identity (m=32, d=1024)",
+        "t1_value": "181.127 ms",
+        "t2_value": "4.487 ms",
+        "speedup_x": 40.37,
+        "parity": "exact 6-decimal parity + zero-vector edge case"
+      },
+      {
+        "repo": "frm-experiment-viewer",
+        "batch": "D5",
+        "tier_transition": "T2 dynamic eval() -> T1 static dispatch LUT",
+        "metric": "polytope cut evaluation + C5_EVAL_EXEC WARN 2 -> 0",
+        "t1_value": "668.40 us/call (2 eval WARNs)",
+        "t2_value": "35.66 us/call (0 eval WARNs)",
+        "speedup_x": 18.74,
+        "parity": "bit-exact JSON SHA-256 parity across all_cuts/subset/empty"
+      },
+      {
+        "repo": "muse-glimmer-1p5-30b-platos-key-audit",
+        "batch": "D8",
+        "tier_transition": "T2 Python loop -> T2 BLAS + vectorized GGUF dequant",
+        "metric": "loocv_nearest_centroid_acc (100x1024) + Q6_K/Q4_1 dequant",
+        "t1_value": "10.66 ms LOOCV / 272.66 MB Q4_1 RAM",
+        "t2_value": "0.61 ms LOOCV / 79.70 MB Q4_1 RAM",
+        "speedup_x": 17.48,
+        "ram_reduction_x": 3.42,
+        "parity": "exact LOOCV match; uint32 bit-exact dequant (max_abs_diff=0.0)"
+      },
+      {
+        "repo": "platonic-ddb-opcode-pop",
+        "batch": "D3",
+        "tier_transition": "T2 boxed list -> T2 stdlib array.array('i') + C memcmp/memcpy",
+        "metric": "compress/decompress_0byte_vl_lzp (xml_37kb) & hash-table RAM",
+        "t1_value": "3.57 ms dec / 8.69 MB peak RAM",
+        "t2_value": "0.246 ms dec / 4.50 MB peak RAM",
+        "speedup_x": 14.51,
+        "ram_reduction_pct": 50.0,
+        "parity": "bit-exact 175 B bitstream; unused numpy removed from schmitt_broadcast"
+      },
+      {
+        "repo": "platonic-te-vae",
+        "batch": "D6",
+        "tier_transition": "T2 5D broadcast -> T1 64x2 A2 LUT + chunked BLAS",
+        "metric": "quant_weyl_a2_3bpw (256x1024 float32)",
+        "t1_value": "231.865 ms / 101.732 MB peak RAM",
+        "t2_value": "16.272 ms / 26.790 MB peak RAM",
+        "speedup_x": 14.25,
+        "ram_reduction_x": 3.8,
+        "parity": "100% exact codebook match, rel_mse_diff=0.0"
+      },
+      {
+        "repo": "atlas-ears",
+        "batch": "D3",
+        "tier_transition": "T2 Python DP -> T1 Mel/duration LUT + batched rfft/GEMM",
+        "metric": "extract_4_atoms + align_4atom_viterbi_dp (2s 16kHz K=4)",
+        "t1_value": "34.78 ms",
+        "t2_value": "3.32 ms (RTF 0.00166)",
+        "speedup_x": 10.48,
+        "parity": "exact identical integer boundary splits"
+      },
+      {
+        "repo": "sliding-window-kv-radon-nikodym",
+        "batch": "D7",
+        "tier_transition": "T2 O(L) exp/pow -> T1 O(1) hoisted decay + O(L log k) heap",
+        "metric": "score_kv_positions (50x L=4096 W=512) + scan WARNs 2 -> 0",
+        "t1_value": "101.135 ms (2 scan WARNs)",
+        "t2_value": "11.085 ms (0 scan WARNs)",
+        "speedup_x": 9.12,
+        "parity": "0-ULP bitwise identical across 12 (window, tau) regimes"
+      },
+      {
+        "repo": "meredith-entropy-spec-draft",
+        "batch": "D7",
+        "tier_transition": "T2 unbounded O(T) history -> T1 O(max_order) ring window",
+        "metric": "MeredithMarkovRecycler 100k tokens tracemalloc RAM & observe()",
+        "t1_value": "883,048 B RAM / 667.30 ms",
+        "t2_value": "97,304 B RAM / 339.59 ms",
+        "speedup_x": 1.97,
+        "ram_reduction_x": 9.07,
+        "ram_reduction_pct": 88.98,
+        "parity": "bit-exact prediction parity"
+      },
+      {
+        "repo": "ComfyUI-Platonic-Nodes",
+        "batch": "D3",
+        "tier_transition": "T2 full read_bytes() -> T0 1 MiB streaming SHA-256",
+        "metric": "verify_sha256 peak traced RAM on 16 MiB weight file",
+        "t1_value": "16.78 MB",
+        "t2_value": "2.10 MB (O(1) bounded)",
+        "ram_reduction_x": 8.0,
+        "parity": "bit-exact SHA-256"
+      },
+      {
+        "repo": "open-voice-bank",
+        "batch": "D6",
+        "tier_transition": "T2 CPython per-sample IIR -> T1 block-FFT recurrence + LRU regex FSA",
+        "metric": "unclipped_master 30s audio (plus 2.04x pronunciation FSA)",
+        "t1_value": "98.102 ms",
+        "t2_value": "19.327 ms",
+        "speedup_x": 5.08,
+        "parity": "max_abs_diff=0.0, exact QA metrics"
+      },
+      {
+        "repo": "verified-quotient-sheaf-tlpq",
+        "batch": "D4",
+        "tier_transition": "T2 numpy+matplotlib -> T2 pure Python stdlib (2 deps -> 0)",
+        "metric": "verify_tlpq_sheaf full 6-gate run wall time & peak RSS",
+        "t1_value": "3.046 s / 85.25 MiB RSS",
+        "t2_value": "0.717 s / 22.75 MiB RSS",
+        "speedup_x": 4.25,
+        "ram_reduction_pct": 73.3,
+        "parity": "6/6 gates exact, H6 512/512 Icarus==Python checksum=4420"
+      },
+      {
+        "repo": "noise-cube-polarizing-visors",
+        "batch": "D2",
+        "tier_transition": "T2 scipy (~120 MB) -> T0 256 B SOS/zi tables + pure-NumPy T2",
+        "metric": "Full 6-gate run with scipy completely removed",
+        "t1_value": "3.668 s / 147.82 MiB RSS",
+        "t2_value": "1.334 s / 47.59 MiB RSS",
+        "speedup_x": 2.75,
+        "ram_reduction_pct": 67.8,
+        "parity": "max_diff <= 8.56e-16 across all 6 DSP kernels; 6/6 gates exact"
+      },
+      {
+        "repo": "dicke-folded-ipi-denoiser",
+        "batch": "D2",
+        "tier_transition": "T2 8x redundant FFTs -> T1 shared rfft + phasor table",
+        "metric": "blind_subspace_scan peak RSS & latency",
+        "t1_value": "356.70 MiB RSS / 146.55 ms/s",
+        "t2_value": "90.84 MiB RSS / 106.62 ms/s",
+        "speedup_x": 1.37,
+        "ram_reduction_pct": 74.5,
+        "parity": "0-ULP bit-exact across all 12 WAVs; Toggle-OFF=0.0"
+      },
+      {
+        "repo": "centaur-toolkit",
+        "batch": "D1",
+        "tier_transition": "T2 eager imports + dup hashers -> T0/T1 lazy + precompiled DFA",
+        "metric": "Cold library import (-59.4%), DFA leak scan (1.67x), exact dups 1 -> 0",
+        "t1_value": "39.800 ms import / 9.48 ms scan",
+        "t2_value": "16.176 ms import / 5.69 ms scan",
+        "speedup_x": 2.46,
+        "import_reduction_pct": 59.36,
+        "parity": "exact test parity, 0 exact/alpha dups"
+      },
+      {
+        "repo": "response-platos-key-ecosystem",
+        "batch": "D8",
+        "tier_transition": "T2 5x copied scripts -> T0/T1/T2 shared verify_common.py",
+        "metric": "5-script dedup: -57.4% raw LOC, 35 -> 0 exact dups, 2 -> 0 drift outliers",
+        "t1_value": "709.09 ms CLI / 35 exact dups",
+        "t2_value": "364.72 ms CLI / 0 exact dups",
+        "speedup_x": 1.94,
+        "loc_reduction_pct": 57.4,
+        "parity": "exact pass across hub + 4 unit CLIs"
+      }
+    ]
+  },
+  "harvested_atomic_tools_inventory": {
+    "total_tools": 33,
+    "counts_by_tier": {
+      "T0_VL_EXACT": 10,
+      "T1_NGRAM_LUT": 11,
+      "T2_LOW_LEVEL_KERNEL": 12
+    },
+    "tools_by_tier": {
+      "T0_VL_EXACT": [
+        {
+          "repo": "centaur-toolkit",
+          "symbol": "centaur_toolkit.seal_prereg (canonical_json_bytes, sha256_bytes, verify_seal, build_sha256sums)",
+          "deps": "stdlib",
+          "purpose": "Canonical JSON + SHA-256 sealing and checksum manifest verification"
+        },
+        {
+          "repo": "centaur-toolkit",
+          "symbol": "centaur_toolkit.verified_ledger_core.VerifiedLedger",
+          "deps": "stdlib (sqlite3)",
+          "purpose": "SQLite CAS + hash-chained monotonic commit-or-keep ledger"
+        },
+        {
+          "repo": "atlas-stack-bench",
+          "symbol": "atlas_stack_bench.ExactRationalLedger",
+          "deps": "stdlib (fractions)",
+          "purpose": "Exact Fraction CAS ledger with zero floating-point drift"
+        },
+        {
+          "repo": "pke-meter",
+          "symbol": "scripts/verify_append_only.py (check_jsonl_ledger, check_append_only_git)",
+          "deps": "stdlib",
+          "purpose": "Append-only JSONL monotonic history verifier"
+        },
+        {
+          "repo": "visual-diphthongs",
+          "symbol": "visual_diphthongs.layer0_opcodes (rgb_to_ycocg_r, cdf53_2d_fwd_int/inv_int)",
+          "deps": "numpy",
+          "purpose": "0-ULP reversible integer color & CDF-5/3 lifting bijection"
+        },
+        {
+          "repo": "ComfyUI-Platonic-Nodes",
+          "symbol": "registry.py:verify_sha256",
+          "deps": "stdlib (hashlib)",
+          "purpose": "O(1)-RAM 1 MiB streaming SHA-256 weight verifier"
+        },
+        {
+          "repo": "platos-marketplace",
+          "symbol": "platos_marketplace.primitives (fuzz_horizon_depth, entropy_gate_decision)",
+          "deps": "stdlib (math)",
+          "purpose": "Finite-sample log2 fuzz-horizon bound & 1-bit Shannon wake gate"
+        },
+        {
+          "repo": "platonic-ants",
+          "symbol": "platonic_ants.colony:PlatonicAnt.forward_residual (Toggle-OFF=0.0 bypass)",
+          "deps": "torch (0 FLOP at gate=0)",
+          "purpose": "Exact zero-FLOP Toggle-OFF=0.0 residual short-circuit pattern"
+        },
+        {
+          "repo": "noise-cube-polarizing-visors",
+          "symbol": "256-byte T0 SOS/zi Butterworth filter constants",
+          "deps": "numpy (scipy removed)",
+          "purpose": "Static 256-byte SOS/zi filter tables replacing 120 MB scipy import"
+        },
+        {
+          "repo": "response-platos-key-ecosystem",
+          "symbol": "scripts/verify_common.py",
+          "deps": "stdlib",
+          "purpose": "Unified T0/T1/T2 repo verifier core with file/hash/token caches"
+        }
+      ],
+      "T1_NGRAM_LUT": [
+        {
+          "repo": "dickes-switch",
+          "symbol": "scripts/pwo_stagger_pruner.py (9-bit bitmask DAG automaton)",
+          "deps": "stdlib",
+          "purpose": "Exact topological order pruner replacing O(n!*n) permutations (2,265.5x)"
+        },
+        {
+          "repo": "1-bit-palooza",
+          "symbol": "4x256 (1,024 B) UTF-8 DFA transition LUT (Python + C99)",
+          "deps": "stdlib / C99",
+          "purpose": "Branchless 1 KiB UTF-8 byte-stream state-transition table (47.4x in C99)"
+        },
+        {
+          "repo": "frm-experiment-viewer",
+          "symbol": "frm_experiment_viewer.polytope:_CUT_PREDICATES",
+          "deps": "stdlib",
+          "purpose": "O(1) static predicate dispatch table replacing dynamic eval() (18.74x)"
+        },
+        {
+          "repo": "pke-meter",
+          "symbol": "tools/kaleidoscope_1bit_palette.py (5,400-entry OKLCH C_max LUT)",
+          "deps": "stdlib",
+          "purpose": "43.2 KiB cache-resident exact (L, H) sRGB gamut boundary LUT"
+        },
+        {
+          "repo": "platonic-te-vae",
+          "symbol": "quant.py:_cached_weyl_a2_lut (64x2 frozen hexagonal lattice LUT)",
+          "deps": "numpy",
+          "purpose": "Frozen Weyl A2 codebook + norm2 table enabling chunked BLAS 3-bpw quant (14.25x)"
+        },
+        {
+          "repo": "meredith-entropy-spec-draft",
+          "symbol": "MeredithMarkovRecycler bounded O(max_order) tuple ring window",
+          "deps": "stdlib",
+          "purpose": "O(1)-history bounded Markov token recycler (9.07x lower RAM at 100k tokens)"
+        },
+        {
+          "repo": "atlas-ears",
+          "symbol": "atlas_ears.aligner_4atom (cached Mel filterbank + 1D Viterbi duration LUT)",
+          "deps": "numpy",
+          "purpose": "Read-only Mel/duration LUTs + batched 2D rfft 4-atom audio aligner (10.48x)"
+        },
+        {
+          "repo": "open-voice-bank",
+          "symbol": "audio_dsp.py:_cached_hp_block_kernel + pronunciation.py LRU regex FSAs",
+          "deps": "numpy / stdlib",
+          "purpose": "Cached block-FFT 1-pole IIR prefix recurrence (5.08x) & compiled regex FSAs"
+        },
+        {
+          "repo": "centaur-toolkit",
+          "symbol": "centaur_toolkit.audit_hygiene (PNG chunk + precompiled DFA leak/slop scanner)",
+          "deps": "stdlib",
+          "purpose": "Zero-dependency PNG metadata and precompiled regex DFA leak scanner"
+        },
+        {
+          "repo": "platonic-tts",
+          "symbol": "platonic_tts.kokoro_manifold_core:PronunciationLedger cached NFA table",
+          "deps": "stdlib",
+          "purpose": "Mutation-safe cached compiled regex NFA pronunciation rule engine"
+        },
+        {
+          "repo": "response-belief-geometry-layer0",
+          "symbol": "1,024 B 6-gon 3-bpw codebook LUT + 1,400 B rock_sensor_acc LUT",
+          "deps": "stdlib / numpy",
+          "purpose": "Cache-resident 6-gon quantization and sensor likelihood tables"
+        }
+      ],
+      "T2_LOW_LEVEL_KERNEL": [
+        {
+          "repo": "response-belief-geometry-layer0",
+          "symbol": "C99 atlas_op_rock_bayes_update & atlas_op_twin_counterfactual_probe",
+          "deps": "C99 (0 external libs)",
+          "purpose": "13.0 ns/tick scalar Bayesian belief-geometry ISA kernel (284.0x vs Python)"
+        },
+        {
+          "repo": "1-bit-palooza",
+          "symbol": "csrc/onebit_palooza_kernels.c (rANS encode/decode, UTF-8 LUT, Q1632)",
+          "deps": "C99 (20.2 KB .so, ctypes)",
+          "purpose": "Zero-dependency C99 entropy coding & UTF-8/Q1632 microkernel library (42.4x/47.4x)"
+        },
+        {
+          "repo": "hutter-t0-eprocess-sheaf-blind-twin",
+          "symbol": "scripts/p6v2_3bpw_common.cuh (shared sm_86/sm_89 CUDA 3-bpw LUT GEMM header)",
+          "deps": "CUDA C++",
+          "purpose": "Unified 3-bpw LUT GEMM header cutting duplicated CUDA LOC by 49.2% (-377 LOC)"
+        },
+        {
+          "repo": "platonic-ddb-opcode-pop",
+          "symbol": "platonic_ddb_opcode_pop.vl_opcode_pop (array.array('i') + C memcmp/memcpy LZP)",
+          "deps": "stdlib",
+          "purpose": "Pure-stdlib 0-byte VL-LZP compressor/decompressor (14.51x decode, -50% RAM)"
+        },
+        {
+          "repo": "era-02-axial-classical",
+          "symbol": "era02_axial.core:loto_kaleidoscope_gain O(m*d) total-sum kernel",
+          "deps": "stdlib",
+          "purpose": "Single-pass O(m*d) leave-one-out cosine gain identity (40.37x at m=32)"
+        },
+        {
+          "repo": "sliding-window-kv-radon-nikodym",
+          "symbol": "score_kv_positions (hoisted exp decay) + heapq.nsmallest top-k selector",
+          "deps": "stdlib",
+          "purpose": "0-ULP hoisted exponential-decay KV scorer (9.12x) & O(L log k) top-k selector"
+        },
+        {
+          "repo": "platos-key-swiglu-pullback",
+          "symbol": "scripts/atomic_stdlib.py (rankdata, spearman_r, load_csv_rows, rewrite_clean_png_300dpi_bytes)",
+          "deps": "stdlib",
+          "purpose": "Pure-stdlib nonparametric stats & lossless PNG DPI rewriter"
+        },
+        {
+          "repo": "pke-meter",
+          "symbol": "SimpleWS (episodes/render/render_episodes.py)",
+          "deps": "stdlib (socket/hashlib/struct)",
+          "purpose": "Zero-dependency ~120-line RFC-6455 WebSocket client"
+        },
+        {
+          "repo": "atlas-stack-bench",
+          "symbol": "check_triangle_mesh_watertight, bluff_xor_distance, burling_relabel_permutation_check",
+          "deps": "stdlib",
+          "purpose": "O(F) 2-manifold Euler gate, 144-byte bit_count Hamming, & graph isomorphism verifiers"
+        },
+        {
+          "repo": "muse-glimmer-1p5-30b-platos-key-audit",
+          "symbol": "scripts/gguf_reader_q4k.py (vectorized bit-exact Q4_0/Q4_1/Q8_0/Q4_K/Q6_K dequant)",
+          "deps": "numpy + stdlib struct",
+          "purpose": "Loop-free uint32-bit-exact GGUF block dequantizer + BLAS O(1)-LOO centroid kernel"
+        },
+        {
+          "repo": "verified-quotient-sheaf-tlpq",
+          "symbol": "experiments/verify_tlpq_sheaf.py (pure-stdlib Loopy-BP + Verilog/Yosys RTL verifier)",
+          "deps": "stdlib (0 Python deps)",
+          "purpose": "Zero-dependency belief-propagation & RTL truth-table equivalence checker (4.25x, -73.3% RAM)"
+        },
+        {
+          "repo": "hubbles-imax",
+          "symbol": "experiments/_common.py (collect_host_env + lazy-NumPy rand_orthonormal)",
+          "deps": "stdlib + lazy numpy",
+          "purpose": "Shared zero-overhead experiment host probe & orthonormal basis generator"
+        }
+      ]
+    }
+  },
+  "batch_summary": [
+    {
+      "batch": "D1",
+      "n_repos": 5,
+      "pushed_down": 4,
+      "already_minimal_atomic": 1,
+      "t0_blind_fails": 7,
+      "t0_blind_warns": 13,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 2,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 0,
+      "sieve_exact_dup_delta": -1,
+      "sieve_alpha_dup_delta": -1
+    },
+    {
+      "batch": "D2",
+      "n_repos": 5,
+      "pushed_down": 5,
+      "already_minimal_atomic": 0,
+      "t0_blind_fails": 3,
+      "t0_blind_warns": 11,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 1,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 2,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 0,
+      "sieve_exact_dup_delta": 0,
+      "sieve_alpha_dup_delta": 0
+    },
+    {
+      "batch": "D3",
+      "n_repos": 5,
+      "pushed_down": 5,
+      "already_minimal_atomic": 0,
+      "t0_blind_fails": 14,
+      "t0_blind_warns": 11,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 0,
+      "sieve_exact_dup_delta": 0,
+      "sieve_alpha_dup_delta": 0
+    },
+    {
+      "batch": "D4",
+      "n_repos": 5,
+      "pushed_down": 3,
+      "already_minimal_atomic": 2,
+      "t0_blind_fails": 7,
+      "t0_blind_warns": 11,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 0,
+      "sieve_exact_dup_delta": -3,
+      "sieve_alpha_dup_delta": -3
+    },
+    {
+      "batch": "D5",
+      "n_repos": 5,
+      "pushed_down": 5,
+      "already_minimal_atomic": 0,
+      "t0_blind_fails": 8,
+      "t0_blind_warns": 8,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 1,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 2,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 0,
+      "sieve_exact_dup_delta": -5,
+      "sieve_alpha_dup_delta": -6
+    },
+    {
+      "batch": "D6",
+      "n_repos": 5,
+      "pushed_down": 5,
+      "already_minimal_atomic": 0,
+      "t0_blind_fails": 17,
+      "t0_blind_warns": 9,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 4,
+      "sieve_exact_dup_delta": 0,
+      "sieve_alpha_dup_delta": 0
+    },
+    {
+      "batch": "D7",
+      "n_repos": 5,
+      "pushed_down": 3,
+      "already_minimal_atomic": 2,
+      "t0_blind_fails": 8,
+      "t0_blind_warns": 9,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 1,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 0,
+      "sieve_exact_dup_delta": 0,
+      "sieve_alpha_dup_delta": 0
+    },
+    {
+      "batch": "D8",
+      "n_repos": 5,
+      "pushed_down": 4,
+      "already_minimal_atomic": 1,
+      "t0_blind_fails": 7,
+      "t0_blind_warns": 11,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 3,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 0,
+      "sieve_exact_dup_delta": -35,
+      "sieve_alpha_dup_delta": -35
+    },
+    {
+      "batch": "D9",
+      "n_repos": 6,
+      "pushed_down": 3,
+      "already_minimal_atomic": 3,
+      "t0_blind_fails": 8,
+      "t0_blind_warns": 8,
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_writable_k0_fails": 0,
+      "t2_sealed_0444_k0_fails": 0,
+      "sieve_exact_dup_delta": 0,
+      "sieve_alpha_dup_delta": 0
+    }
+  ],
+  "repos": [
+    {
+      "batch": "D1",
+      "repo": "pke-meter",
+      "wave_t0": "W3B",
+      "reaudit_t1": "RA8",
+      "reaudit_t2": "RA_DECOMP_D1",
+      "t0_sha": "77106713e9a027f155cfba0133f56596416c1c38",
+      "t1_sha": "61760448c2ac50dfc630952f75d9654f69495954",
+      "t2_sha": "bc39d2afd8a0c6bad9adbc8e0c5e04b16cfbbbc5",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C1"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 3,
+        "insertions": 53,
+        "deletions": 18,
+        "net_lines": 35
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 129,
+        "deletions": 2,
+        "net_lines": 127
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 39.927,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 39.672,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 22,
+        "wall_ms": 39.348,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 5,
+        "raw_loc": 2034,
+        "raw_bytes": 67945,
+        "stripped_loc": 907,
+        "stripped_bytes": 44495,
+        "nontrivial_funcs": 50,
+        "t0_exact_unique_funcs": 50,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 50,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 5,
+        "raw_loc": 2046,
+        "raw_bytes": 68602,
+        "stripped_loc": 912,
+        "stripped_bytes": 44883,
+        "nontrivial_funcs": 50,
+        "t0_exact_unique_funcs": 50,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 50,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 12,
+        "raw_bytes": 657,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "t1_import_ms": 69.296,
+        "t2_import_ms": 59.85,
+        "import_delta_pct": -13.63
+      },
+      "pushdown_notes": [
+        "tools/kaleidoscope_1bit_palette.py:build_candidates: 483,840 binary searches -> 5,400-entry (15x360, 43.2 KiB) exact (L, H) LUT (89.6x fewer ops); solve_kaleidoscope_v2 376.61 ms -> 179.06 ms (2.10x faster); 0-ULP SHA-256 bit-exact parity (d6f36d0767f90fdefbe9e57e412a7abbc838ac0a61258cd9c70847752ee1267a).",
+        "tools/kaleidoscope_1bit_palette.py:render_preview_png: Deferred PIL import into render_preview_png(); median cold import 69.296 ms -> 59.850 ms (-13.6%)."
+      ]
+    },
+    {
+      "batch": "D1",
+      "repo": "centaur-toolkit",
+      "wave_t0": "W4A",
+      "reaudit_t1": "RA9",
+      "reaudit_t2": "RA_DECOMP_D1",
+      "t0_sha": "19fbc4b1c2710b9a521ab73770e6d580a41f24a4",
+      "t1_sha": "7390ef8eaff7fba5abc3de9590ba683159bc41c8",
+      "t2_sha": "2a23e5aaee648800145e8c0b10b7e381a80c817b",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C1"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 7,
+        "insertions": 166,
+        "deletions": 49,
+        "net_lines": 117
+      },
+      "git_t1_to_t2": {
+        "files_changed": 7,
+        "insertions": 258,
+        "deletions": 82,
+        "net_lines": 176
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 57.304,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 61.242,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 21,
+        "wall_ms": 59.135,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 11,
+        "raw_loc": 6690,
+        "raw_bytes": 227410,
+        "stripped_loc": 2186,
+        "stripped_bytes": 142611,
+        "nontrivial_funcs": 101,
+        "t0_exact_unique_funcs": 100,
+        "t0_exact_dup_funcs": 1,
+        "t1_alpha_unique_funcs": 100,
+        "t1_alpha_dup_funcs": 1,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 11,
+        "raw_loc": 6683,
+        "raw_bytes": 227811,
+        "stripped_loc": 2197,
+        "stripped_bytes": 143434,
+        "nontrivial_funcs": 100,
+        "t0_exact_unique_funcs": 100,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 100,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": -7,
+        "raw_bytes": 401,
+        "t0_exact_dup_funcs": -1,
+        "t1_alpha_dup_funcs": -1,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 4,
+        "T1_NGRAM_LUT": 2,
+        "T2_LOW_LEVEL_KERNEL": 4,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "t1_import_ms": 39.8,
+        "t2_import_ms": 16.176,
+        "import_delta_pct": -59.36
+      },
+      "pushdown_notes": [
+        "centaur_toolkit/verified_ledger_core.py + centaur_toolkit/circuit_breaker.py: Eliminated duplicate _utc_now/_canon/_sha256 and JSON+SHA256 serialization by reusing seal_prereg primitives; sieve t0_exact_dup_funcs 1 -> 0, raw_loc 6690 -> 6683 (-7 LOC).",
+        "centaur_toolkit/audit_hygiene.py: Precompiled _LEAK_RULES, _SLOP_RULES, markdown image, and backtick patterns once at load into T1 DFA tables; 1,649-line leak scan microbenchmark 9.48 ms/pass -> 5.69 ms/pass (1.67x faster).",
+        "centaur_toolkit/__init__.py + centaur_toolkit/cli.py: PEP 562 lazy __getattr__ + per-subcommand CLI imports; median cold import 39.800 ms -> 16.176 ms (-59.4%, 2.46x faster)."
+      ]
+    },
+    {
+      "batch": "D1",
+      "repo": "visual-diphthongs",
+      "wave_t0": "W1A",
+      "reaudit_t1": "RA3",
+      "reaudit_t2": "RA_DECOMP_D1",
+      "t0_sha": "d7357cfa7e19ea39882011ef7c1dac0bded21ea7",
+      "t1_sha": "c5d3d4560e4da7413e805a21bb630e767dda871b",
+      "t2_sha": "b8d715cca2e1dcfc998fd686d10701367930d125",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 1,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 3,
+        "insertions": 210,
+        "deletions": 4,
+        "net_lines": 206
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 198,
+        "deletions": 49,
+        "net_lines": 149
+      },
+      "k0_scan_t0": {
+        "fail_count": 1,
+        "warn_count": 2,
+        "total_findings": 3,
+        "rule_counts": {
+          "C5_INTERNAL_MOUNT_LEAK": 2,
+          "C5_MISSING_LICENSE": 1
+        },
+        "wall_ms": 26.448,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 1,
+        "total_findings": 1,
+        "rule_counts": {
+          "C5_INTERNAL_MOUNT_LEAK": 1
+        },
+        "wall_ms": 25.543,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 17,
+        "wall_ms": 26.469,
+        "overall": "WARN",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 1,
+        "rule_counts": {
+          "C5_INTERNAL_MOUNT_LEAK": 1
+        },
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 5,
+        "raw_loc": 1448,
+        "raw_bytes": 65724,
+        "stripped_loc": 775,
+        "stripped_bytes": 47430,
+        "nontrivial_funcs": 39,
+        "t0_exact_unique_funcs": 39,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 37,
+        "t1_alpha_dup_funcs": 2,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 5,
+        "raw_loc": 1472,
+        "raw_bytes": 66271,
+        "stripped_loc": 792,
+        "stripped_bytes": 47898,
+        "nontrivial_funcs": 42,
+        "t0_exact_unique_funcs": 42,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 40,
+        "t1_alpha_dup_funcs": 2,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 24,
+        "raw_bytes": 547,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "t1_import_ms": 50.333,
+        "t2_import_ms": 51.014,
+        "import_delta_pct": 1.35
+      },
+      "pushdown_notes": [
+        "visual_diphthongs/residual_lattice_gate.py:_lattice_geometry_lut: Bounded lru_cache(maxsize=16) T1 geometry LUT for Hann window, 24 radial/axial masks, reflection index, and Nyquist mask; 256x256 residual_lattice_gate_np 4.786 ms -> 3.164 ms/call (1.51x faster, 0-ULP identical).",
+        "visual_diphthongs/layer0_opcodes.py:op_macadam_jnd_distance: Hoisted constant 3x3 sRGB->XYZ transpose matrix to read-only T0 module array _SRGB_TO_XYZ_M_T (0-ULP SHA-256 parity).",
+        "visual_diphthongs/layer0_opcodes.py:_cdf53_2d_fwd + _cdf53_2d_inv: Consolidated duplicate int/float 2D separable CDF 5/3 transpose plumbing into shared drivers (0-ULP SHA-256 parity)."
+      ]
+    },
+    {
+      "batch": "D1",
+      "repo": "atlas-stack-bench",
+      "wave_t0": "W4A",
+      "reaudit_t1": "RA9",
+      "reaudit_t2": "RA_DECOMP_D1",
+      "t0_sha": "3c5366a1de94d2080fd12c4698444cb6f7820993",
+      "t1_sha": "db2f425c2c036c5891bb6acae27fd9cc5203b0c8",
+      "t2_sha": "f2bbaff364a555b0a4350288bf32701615dd18b0",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 9,
+        "insertions": 105,
+        "deletions": 26,
+        "net_lines": 79
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 141,
+        "deletions": 23,
+        "net_lines": 118
+      },
+      "k0_scan_t0": {
+        "fail_count": 1,
+        "warn_count": 12,
+        "total_findings": 13,
+        "rule_counts": {
+          "C5_HOME_PATH_LEAK": 1,
+          "C5_INTERNAL_MOUNT_LEAK": 12
+        },
+        "wall_ms": 39.35,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 37.331,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 21,
+        "wall_ms": 37.924,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 5,
+        "raw_loc": 2950,
+        "raw_bytes": 105987,
+        "stripped_loc": 1032,
+        "stripped_bytes": 65919,
+        "nontrivial_funcs": 66,
+        "t0_exact_unique_funcs": 66,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 66,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 5,
+        "raw_loc": 2961,
+        "raw_bytes": 106166,
+        "stripped_loc": 1035,
+        "stripped_bytes": 66110,
+        "nontrivial_funcs": 66,
+        "t0_exact_unique_funcs": 66,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 66,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 11,
+        "raw_bytes": 179,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 0,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 2
+      },
+      "verified_deltas": {
+        "t1_import_ms": 18.153,
+        "t2_import_ms": 11.728,
+        "import_delta_pct": -35.39
+      },
+      "pushdown_notes": [
+        "atlas_stack_bench.py: Deferred argparse, pathlib, hashlib, json, and time into run_smoke()/main(); median cold library import 18.153 ms -> 11.728 ms (-35.4%, 1.55x faster).",
+        "atlas_stack_bench.py + kaggle_benchmarks_tasks.py: Hoisted _ATOMIC_TOK_RE, _JSON_OBJ_RE, _PROPP_CANONICAL_RANK, and _PROPP_REQUIRED_EDGES to module-level T0/T1 static tables."
+      ]
+    },
+    {
+      "batch": "D1",
+      "repo": "platos-marketplace",
+      "wave_t0": "W3A",
+      "reaudit_t1": "RA7",
+      "reaudit_t2": "RA_DECOMP_D1",
+      "t0_sha": "407ca28458171af9ee65805785e14220cff1715b",
+      "t1_sha": "dcc4969564d8c1f1bc31bc937e5b2db9174b5693",
+      "t2_sha": "1682ae93e89c8beeedf147c19c545b9d3168a575",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2",
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 1,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 8,
+        "insertions": 135,
+        "deletions": 19,
+        "net_lines": 116
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 74,
+        "deletions": 4,
+        "net_lines": 70
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 12.372,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 13.669,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 14,
+        "wall_ms": 13.819,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 462,
+        "raw_bytes": 20900,
+        "stripped_loc": 207,
+        "stripped_bytes": 17997,
+        "nontrivial_funcs": 16,
+        "t0_exact_unique_funcs": 16,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 16,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 462,
+        "raw_bytes": 20900,
+        "stripped_loc": 207,
+        "stripped_bytes": 17997,
+        "nontrivial_funcs": 16,
+        "t0_exact_unique_funcs": 16,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 16,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 3,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "t1_import_ms": 7.24,
+        "t2_import_ms": 7.402,
+        "import_delta_pct": 2.24
+      },
+      "pushdown_notes": []
+    },
+    {
+      "batch": "D2",
+      "repo": "dicke-folded-ipi-denoiser",
+      "wave_t0": "W1B",
+      "reaudit_t1": "RA2",
+      "reaudit_t2": "RA_DECOMP_D2",
+      "t0_sha": "17f5284515c6c40de02fd45eaf105725a1beb889",
+      "t1_sha": "aa9c5bb39349526a7b26961bc2a429fd13ef63e4",
+      "t2_sha": "d340d713bb3408751d90eeb9c62d990a496a8e1f",
+      "status_raw": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2_FOUR_STATE_M92_UNKNOWNS"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 1,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 7,
+        "insertions": 105,
+        "deletions": 25,
+        "net_lines": 80
+      },
+      "git_t1_to_t2": {
+        "files_changed": 5,
+        "insertions": 219,
+        "deletions": 49,
+        "net_lines": 170
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 26.632,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 26.824,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 12,
+        "wall_ms": 31.442,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 5,
+        "raw_loc": 1316,
+        "raw_bytes": 63845,
+        "stripped_loc": 785,
+        "stripped_bytes": 52398,
+        "nontrivial_funcs": 31,
+        "t0_exact_unique_funcs": 31,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 31,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 5,
+        "raw_loc": 1367,
+        "raw_bytes": 65705,
+        "stripped_loc": 805,
+        "stripped_bytes": 53870,
+        "nontrivial_funcs": 35,
+        "t0_exact_unique_funcs": 35,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 35,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 51,
+        "raw_bytes": 1860,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "blind_ms_per_audio_s_t1": 146.55,
+        "blind_ms_per_audio_s_t2": 106.62,
+        "blind_latency_delta_pct": -27.2,
+        "blind_peak_rss_mib_t1": 356.7,
+        "blind_peak_rss_mib_t2": 90.84,
+        "blind_peak_rss_delta_pct": -74.5,
+        "full_recompute_wall_s_t1": 20.91,
+        "full_recompute_wall_s_t2": 15.81,
+        "parity": "bit-exact 0-ULP on all 12 WAVs, results/dicke_folded_ipi_results.json, and docs/dicke_folded_ipi_proof.png; Toggle-OFF=0.0 exact"
+      },
+      "pushdown_notes": [
+        "Shared single forward rfft + unit-circle phasor table (z1, z2) across all 8 blind_subspace_scan bands (apply_local_fovea_bank) and Signal+Ref channels in dicke_lockin_extract (eliminates 7 redundant 262,144-pt FFTs + 7 trig passes per 4s clip)",
+        "Replaced full complex fft with real-input rfft in analytic_envelope",
+        "Replaced O(m^2) inner np.min loop in find_interior_prominent_peak with O(m) exact prefix/suffix np.minimum.accumulate",
+        "Deferred Pillow (PIL) imports inside load_font/render_proof_png"
+      ]
+    },
+    {
+      "batch": "D2",
+      "repo": "graph-curvature-pool-grinder",
+      "wave_t0": "W1A",
+      "reaudit_t1": "RA3",
+      "reaudit_t2": "RA_DECOMP_D2",
+      "t0_sha": "6837d185ce95b477242b4341b72df08eefad1ef9",
+      "t1_sha": "42a74798e8f3fbf0d4ab31447c5e7fb1cf9581a6",
+      "t2_sha": "b7beca8339918adfa67a5d46a886be958365e9d1",
+      "status_raw": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 0,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 6,
+        "insertions": 249,
+        "deletions": 17,
+        "net_lines": 232
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 97,
+        "deletions": 6,
+        "net_lines": 91
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 24.237,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 20.866,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 20.85,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 1,
+        "raw_loc": 1275,
+        "raw_bytes": 54961,
+        "stripped_loc": 897,
+        "stripped_bytes": 43226,
+        "nontrivial_funcs": 24,
+        "t0_exact_unique_funcs": 24,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 24,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 1,
+        "raw_loc": 1284,
+        "raw_bytes": 55374,
+        "stripped_loc": 906,
+        "stripped_bytes": 43639,
+        "nontrivial_funcs": 24,
+        "t0_exact_unique_funcs": 24,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 24,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 9,
+        "raw_bytes": 413,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "wall_s_with_mpl": 1.346,
+        "wall_s_headless_no_mpl": 0.802,
+        "wall_delta_pct": -40.4,
+        "peak_rss_mib_with_mpl": 110.43,
+        "peak_rss_mib_headless_no_mpl": 75.84,
+        "peak_rss_delta_pct": -31.3,
+        "parity": "bit-exact GG-H1..GG-H7 (100.0%, 2608B vs 4000B B0 / 3316B B1, 10 SB_LUT4 / 0 FF / 0 mul, checksum=3077, R3=1776B, 5/5 SHA-256 exact)"
+      },
+      "pushdown_notes": [
+        "Removed hard matplotlib runtime dependency via graceful ImportError skip + --no-plot CLI flag so all 7 gates (GG-H1..GG-H7 + Icarus + Yosys) pass on bare system Python"
+      ]
+    },
+    {
+      "batch": "D2",
+      "repo": "noise-cube-polarizing-visors",
+      "wave_t0": "W1A",
+      "reaudit_t1": "RA3",
+      "reaudit_t2": "RA_DECOMP_D2",
+      "t0_sha": "d3c08deb5d7b290188b0cb96ac4b628e618e3819",
+      "t1_sha": "98e7fda5521c2a7c3f2c9ae52eab2b45ff1e8306",
+      "t2_sha": "55ccd750cf43aee31598134972094bf586dcba01",
+      "status_raw": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 0,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 2,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 6,
+        "insertions": 306,
+        "deletions": 22,
+        "net_lines": 284
+      },
+      "git_t1_to_t2": {
+        "files_changed": 5,
+        "insertions": 271,
+        "deletions": 60,
+        "net_lines": 211
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 13.361,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 13.557,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 16.471,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 1,
+        "raw_loc": 712,
+        "raw_bytes": 31038,
+        "stripped_loc": 453,
+        "stripped_bytes": 24138,
+        "nontrivial_funcs": 18,
+        "t0_exact_unique_funcs": 18,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 18,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 1,
+        "raw_loc": 832,
+        "raw_bytes": 36135,
+        "stripped_loc": 546,
+        "stripped_bytes": 28368,
+        "nontrivial_funcs": 23,
+        "t0_exact_unique_funcs": 23,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 23,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 120,
+        "raw_bytes": 5097,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "scipy_removed": true,
+        "wall_s_t1": 3.668,
+        "wall_s_t2": 1.334,
+        "wall_delta_pct": -63.6,
+        "peak_rss_mib_t1": 147.82,
+        "peak_rss_mib_t2": 47.59,
+        "peak_rss_delta_pct": -67.8,
+        "max_diff_vs_scipy": {
+          "sosfiltfilt": 0.0,
+          "medfilt": 0.0,
+          "hilbert_env": 0.0,
+          "stft": 7.1e-17,
+          "box2d": 4.44e-16,
+          "welch_rel": 8.56e-16
+        },
+        "parity": "exact match to every reported decimal across all 6 gates (NC-H1..NC-H6) and all 7 per-face SI-SDR / envelope correlations; 14 SB_LUT4 / 34 CMOS-2 / 0 FF / 0 mul, checksum=9846"
+      },
+      "pushdown_notes": [
+        "Eliminated entire scipy dependency (~120 MB) by pushing butter(4,[300,4200])+sosfilt_zi to T0 constant 256-byte SOS/zi tables and replacing scipy.signal.{welch, medfilt, stft, istft, convolve2d, hilbert, sosfiltfilt} with pure-NumPy T2 kernels (O(k) np.partition medfilt1d, real-rfft Hilbert envelope)",
+        "Removed hard matplotlib runtime dependency via graceful ImportError skip + --no-plot CLI flag"
+      ]
+    },
+    {
+      "batch": "D2",
+      "repo": "verilog-atomic-brine-sieve",
+      "wave_t0": "W1A",
+      "reaudit_t1": "RA3",
+      "reaudit_t2": "RA_DECOMP_D2",
+      "t0_sha": "f068c5428cc56f03a7c526ab37df59eaecf886dd",
+      "t1_sha": "f1ce6c43a75770c930160076076567834c707f61",
+      "t2_sha": "5205c4e71124363749c4efeb323d2b088fcd18ed",
+      "status_raw": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 0,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 6,
+        "insertions": 247,
+        "deletions": 7,
+        "net_lines": 240
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 102,
+        "deletions": 9,
+        "net_lines": 93
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 12.856,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 13.092,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 12.65,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 1,
+        "raw_loc": 738,
+        "raw_bytes": 33074,
+        "stripped_loc": 422,
+        "stripped_bytes": 24183,
+        "nontrivial_funcs": 19,
+        "t0_exact_unique_funcs": 19,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 19,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 1,
+        "raw_loc": 748,
+        "raw_bytes": 33496,
+        "stripped_loc": 432,
+        "stripped_bytes": 24605,
+        "nontrivial_funcs": 19,
+        "t0_exact_unique_funcs": 19,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 19,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 10,
+        "raw_bytes": 422,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "wall_s_with_mpl": 1.115,
+        "wall_s_headless_no_mpl": 0.667,
+        "wall_delta_pct": -40.2,
+        "peak_rss_mib_t1_ref": 99.08,
+        "peak_rss_mib_headless_no_mpl": 57.91,
+        "peak_rss_delta_pct": -41.6,
+        "parity": "bit-exact VB-H1..VB-H6 (100.0%, -60.0%, NPN=222, 118 B, 6 SB_LUT4 / 22 CMOS-2 / 0 FF / 0 mul, checksum=1756, gap=76.87pp, 120 1-bit viols, 28 unguarded leaks)"
+      },
+      "pushdown_notes": [
+        "Removed hard matplotlib runtime dependency via graceful ImportError skip + --no-plot CLI flag",
+        "Moved scalar np.mean and np.log2 calls to stdlib sum/len and math.log2"
+      ]
+    },
+    {
+      "batch": "D2",
+      "repo": "hutter-t0-eprocess-sheaf-blind-twin",
+      "wave_t0": "W2A",
+      "reaudit_t1": "RA4",
+      "reaudit_t2": "RA_DECOMP_D2",
+      "t0_sha": "cc68bc853537296ee44e50491dcfe0bf685953b1",
+      "t1_sha": "cd84be55a44a248e24e97380126a4a3b2fcdc05b",
+      "t2_sha": "795fe442aabf9a3eb0a295571313f74a4838947b",
+      "status_raw": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 11,
+        "insertions": 42,
+        "deletions": 29,
+        "net_lines": 13
+      },
+      "git_t1_to_t2": {
+        "files_changed": 7,
+        "insertions": 593,
+        "deletions": 795,
+        "net_lines": -202
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 8,
+        "total_findings": 8,
+        "rule_counts": {
+          "C5_INTERNAL_MOUNT_LEAK": 8
+        },
+        "wall_ms": 39.253,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 38.693,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 60,
+        "wall_ms": 38.707,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 6,
+        "raw_loc": 1771,
+        "raw_bytes": 78193,
+        "stripped_loc": 1091,
+        "stripped_bytes": 54381,
+        "nontrivial_funcs": 60,
+        "t0_exact_unique_funcs": 60,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 60,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 6,
+        "raw_loc": 1770,
+        "raw_bytes": 78594,
+        "stripped_loc": 1090,
+        "stripped_bytes": 54705,
+        "nontrivial_funcs": 60,
+        "t0_exact_unique_funcs": 60,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 60,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": -1,
+        "raw_bytes": 401,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 4,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 5,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "cuda_loc_t1": 767,
+        "cuda_loc_t2": 390,
+        "cuda_loc_delta_pct": -49.2,
+        "mixer_4mode_bench_ms_t1": 4186.32,
+        "mixer_4mode_bench_ms_t2": 2704.41,
+        "mixer_latency_delta_pct": -35.4,
+        "parity": "bit-exact s1_bytes (static=1126, ema=664, logistic=1125, ville=598), 100% SHA-256 exact roundtrips, 7/7 unit tests PASS"
+      },
+      "pushdown_notes": [
+        "Extracted 374 verbatim duplicated CUDA lines from chemistry_3bpw_lut_gemm_hbm_v2.cu and wtd_w3_g8_p6v2_spec_crossover_sm89.cu into shared scripts/p6v2_3bpw_common.cuh (-377 CUDA LOC, -49.2%; both sm_86 & sm_89 nvcc -O3 compile-verified)",
+        "Pushed static 256-entry tables (_UNIF_256, _MATCH_BASE_256, _RANGE_256) to T0 constants, switched RangeDecoder to C-stdlib bisect_right, fused 3-expert mix(), and removed per-byte Python lambda sort + Python CDF loop in quantize_probs_to_cdf",
+        "Replaced O(n) list.pop(0) with O(1) collections.deque.popleft() in explore_tangent_sheaf"
+      ]
+    },
+    {
+      "batch": "D3",
+      "repo": "platonic-ants",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA5",
+      "reaudit_t2": "RA_DECOMP_D3",
+      "t0_sha": "a21485ac1858ea64310f11ecbd33bbc491c574b9",
+      "t1_sha": "a21d93a603ea077e2e1067a887501a2cbda8cabd",
+      "t2_sha": "9535f750b3158160bce44036b97e2e0cc864bf89",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC_WITH_TOGGLE_OFF_SHORTCIRCUIT",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "TARGETED_MICRO_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C1",
+        "C2"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 5,
+        "insertions": 253,
+        "deletions": 11,
+        "net_lines": 242
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 222,
+        "deletions": 3,
+        "net_lines": 219
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 2,
+        "total_findings": 2,
+        "rule_counts": {
+          "C2_MISSING_UNKNOWNS_DISCLOSURE": 1,
+          "C5_STUB_LICENSE": 1
+        },
+        "wall_ms": 7.536,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 9.131,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 9,
+        "wall_ms": 8.875,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 3,
+        "raw_loc": 496,
+        "raw_bytes": 20534,
+        "stripped_loc": 311,
+        "stripped_bytes": 15587,
+        "nontrivial_funcs": 22,
+        "t0_exact_unique_funcs": 22,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 22,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 3,
+        "raw_loc": 502,
+        "raw_bytes": 20868,
+        "stripped_loc": 316,
+        "stripped_bytes": 15827,
+        "nontrivial_funcs": 22,
+        "t0_exact_unique_funcs": 22,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 22,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 6,
+        "raw_bytes": 334,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "platonic_ants/colony.py:PlatonicAnt.forward_residual: T3 -> T0 Toggle-OFF=0.0 zero-FLOP bypass: 0.5743 ms -> 0.0051 ms (112.6x faster on gate_scale=0.0, max_abs_diff=0.0)"
+      ]
+    },
+    {
+      "batch": "D3",
+      "repo": "platonic-ddb-opcode-pop",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA5",
+      "reaudit_t2": "RA_DECOMP_D3",
+      "t0_sha": "f5241c4ba8ab435ef821293a466bd16eeed5869e",
+      "t1_sha": "a0ceb2b4fc3f6396042ff8f828338194a1fdd845",
+      "t2_sha": "b8d92cdfa6dd0f57bd7ce60f5cdef488b106f5f7",
+      "status_raw": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2",
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 5,
+        "insertions": 257,
+        "deletions": 15,
+        "net_lines": 242
+      },
+      "git_t1_to_t2": {
+        "files_changed": 6,
+        "insertions": 239,
+        "deletions": 26,
+        "net_lines": 213
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 2,
+        "total_findings": 2,
+        "rule_counts": {
+          "C2_MISSING_UNKNOWNS_DISCLOSURE": 1,
+          "C5_STUB_LICENSE": 1
+        },
+        "wall_ms": 6.408,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 7.179,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 7.735,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 5,
+        "raw_loc": 431,
+        "raw_bytes": 17085,
+        "stripped_loc": 298,
+        "stripped_bytes": 12796,
+        "nontrivial_funcs": 19,
+        "t0_exact_unique_funcs": 19,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 19,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 5,
+        "raw_loc": 447,
+        "raw_bytes": 18006,
+        "stripped_loc": 314,
+        "stripped_bytes": 13643,
+        "nontrivial_funcs": 19,
+        "t0_exact_unique_funcs": 19,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 19,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 16,
+        "raw_bytes": 921,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "platonic_ddb_opcode_pop/schmitt_broadcast.py: Removed unused numpy import -> pure Python stdlib T0/T1 module (0 third-party imports)",
+        "platonic_ddb_opcode_pop/vl_opcode_pop.py:compress_0byte_vl_lzp,decompress_0byte_vl_lzp: Boxed Python list -> stdlib array.array('i') + C slice memcmp/memcpy fast-paths: hash table RAM 8,388,608 B -> 4,194,304 B (-50.0%, peak traced RAM 8.69 -> 4.50 MB); xml_37kb enc 4.39 -> 0.517 ms (8.49x), dec 3.57 -> 0.246 ms (14.51x); py_src enc 3.49 -> 2.739 ms (1.27x), dec 2.75 -> 2.454 ms (1.12x); bit-exact identical bitstream (175 B)"
+      ]
+    },
+    {
+      "batch": "D3",
+      "repo": "atlas-ears",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA6",
+      "reaudit_t2": "RA_DECOMP_D3",
+      "t0_sha": "8154ae8d613078a52b5a75e19ff48229149a83aa",
+      "t1_sha": "089073f6d17a28c30200527af61defa86bf89038",
+      "t2_sha": "79156344effbfb949942377629c781390f46ea0a",
+      "status_raw": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 3,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 7,
+        "insertions": 315,
+        "deletions": 25,
+        "net_lines": 290
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 213,
+        "deletions": 44,
+        "net_lines": 169
+      },
+      "k0_scan_t0": {
+        "fail_count": 3,
+        "warn_count": 2,
+        "total_findings": 5,
+        "rule_counts": {
+          "C2_MISSING_UNKNOWNS_DISCLOSURE": 1,
+          "C5_HOME_PATH_LEAK": 3,
+          "C5_STUB_LICENSE": 1
+        },
+        "wall_ms": 8.007,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 8.499,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 9.05,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 441,
+        "raw_bytes": 18433,
+        "stripped_loc": 289,
+        "stripped_bytes": 14698,
+        "nontrivial_funcs": 13,
+        "t0_exact_unique_funcs": 13,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 13,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 457,
+        "raw_bytes": 19191,
+        "stripped_loc": 293,
+        "stripped_bytes": 15316,
+        "nontrivial_funcs": 14,
+        "t0_exact_unique_funcs": 14,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 14,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 16,
+        "raw_bytes": 758,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "atlas_ears/aligner_4atom.py:extract_4_atoms,mel_filterbank,align_4atom_viterbi_dp: Removed unused math import; cached read-only Mel filterbank LUT; vectorized extract_4_atoms (2D batched rfft/irfft + GEMM); precomputed 1D T1 duration-penalty LUT in Viterbi DP: 2s_16k_k4 34.78 -> 3.32 ms (10.48x faster, RTF 0.00166), 4s_24k_k6 34.32 -> 13.90 ms (2.47x faster, RTF 0.00347); exact identical integer boundary splits"
+      ]
+    },
+    {
+      "batch": "D3",
+      "repo": "platonic-tts",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA5",
+      "reaudit_t2": "RA_DECOMP_D3",
+      "t0_sha": "322571efeee708e6c7e3f77e33304a2abd0c8281",
+      "t1_sha": "9ad31038e58e0c2e0c2cb6e65157a44681646a5b",
+      "t2_sha": "fa2df853f5661eff47f4d193f09c72f00f585af1",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC_WITH_T1_REGEX_CACHE",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "TARGETED_MICRO_PUSHDOWN",
+      "t0_blind_fails": 3,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2",
+        "C3",
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 5,
+        "insertions": 306,
+        "deletions": 10,
+        "net_lines": 296
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 251,
+        "deletions": 11,
+        "net_lines": 240
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 2,
+        "total_findings": 2,
+        "rule_counts": {
+          "C2_MISSING_UNKNOWNS_DISCLOSURE": 1,
+          "C5_STUB_LICENSE": 1
+        },
+        "wall_ms": 12.142,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 12.947,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 13.527,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 817,
+        "raw_bytes": 32829,
+        "stripped_loc": 532,
+        "stripped_bytes": 26263,
+        "nontrivial_funcs": 25,
+        "t0_exact_unique_funcs": 25,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 25,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 835,
+        "raw_bytes": 33714,
+        "stripped_loc": 547,
+        "stripped_bytes": 27075,
+        "nontrivial_funcs": 26,
+        "t0_exact_unique_funcs": 26,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 26,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 18,
+        "raw_bytes": 885,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "platonic_tts/kokoro_manifold_core.py:PronunciationLedger.apply,chunk_text_for_kokoro,sanitize_voice_filename: Mutation-safe cached T1 compiled regex NFA table on PronunciationLedger + module-level compiled regexes: 41-rule apply 0.0796 -> 0.0453 ms/call (1.76x faster), exact string parity + invalidation verified"
+      ]
+    },
+    {
+      "batch": "D3",
+      "repo": "ComfyUI-Platonic-Nodes",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA5",
+      "reaudit_t2": "RA_DECOMP_D3",
+      "t0_sha": "422b46ba4521ebef0d96f6c1bbbbca17f65fd1c8",
+      "t1_sha": "3b4e588ba2c86dd4e4dba9c0f30073eed1e0de92",
+      "t2_sha": "94da7fe8c4e32bf3f901ac2630d1e7e45304940f",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC_WRAPPER_WITH_STREAMING_SHA256",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "TARGETED_MICRO_PUSHDOWN",
+      "t0_blind_fails": 4,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C2",
+        "C4",
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 8,
+        "insertions": 301,
+        "deletions": 44,
+        "net_lines": 257
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 219,
+        "deletions": 2,
+        "net_lines": 217
+      },
+      "k0_scan_t0": {
+        "fail_count": 2,
+        "warn_count": 1,
+        "total_findings": 3,
+        "rule_counts": {
+          "C5_HOME_PATH_LEAK": 2,
+          "C5_STUB_LICENSE": 1
+        },
+        "wall_ms": 13.11,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 14.423,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 13,
+        "wall_ms": 14.346,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 5,
+        "raw_loc": 702,
+        "raw_bytes": 33783,
+        "stripped_loc": 466,
+        "stripped_bytes": 30234,
+        "nontrivial_funcs": 35,
+        "t0_exact_unique_funcs": 35,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 35,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 5,
+        "raw_loc": 706,
+        "raw_bytes": 33892,
+        "stripped_loc": 470,
+        "stripped_bytes": 30343,
+        "nontrivial_funcs": 35,
+        "t0_exact_unique_funcs": 35,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 35,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 4,
+        "raw_bytes": 109,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "registry.py:verify_sha256: Full-file path.read_bytes() -> 1 MiB streaming chunked SHA-256: 16 MiB peak traced RAM 16.78 -> 2.10 MB (8.0x lower, O(1) bounded for multi-100 MB weights), bit-exact SHA-256"
+      ]
+    },
+    {
+      "batch": "D4",
+      "repo": "platos-key-swiglu-pullback",
+      "wave_t0": "W2A",
+      "reaudit_t1": "RA4",
+      "reaudit_t2": "RA_DECOMP_D4",
+      "t0_sha": "370e7e7511db1a0b9f4b75f52b78c8105ea24ff0",
+      "t1_sha": "8f3e5d41099555e1902e3c6bf086b890da9e7ff2",
+      "t2_sha": "078ed3453d88341c9f7f6249d4a74ebced89a25e",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 4,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 11,
+        "insertions": 112,
+        "deletions": 46,
+        "net_lines": 66
+      },
+      "git_t1_to_t2": {
+        "files_changed": 6,
+        "insertions": 330,
+        "deletions": 223,
+        "net_lines": 107
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 69.023,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 71.202,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 35,
+        "wall_ms": 72.468,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 6,
+        "raw_loc": 4891,
+        "raw_bytes": 166291,
+        "stripped_loc": 1271,
+        "stripped_bytes": 124983,
+        "nontrivial_funcs": 58,
+        "t0_exact_unique_funcs": 55,
+        "t0_exact_dup_funcs": 3,
+        "t1_alpha_unique_funcs": 55,
+        "t1_alpha_dup_funcs": 3,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 7,
+        "raw_loc": 4853,
+        "raw_bytes": 165009,
+        "stripped_loc": 1256,
+        "stripped_bytes": 124087,
+        "nontrivial_funcs": 56,
+        "t0_exact_unique_funcs": 56,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 56,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 1,
+        "raw_loc": -38,
+        "raw_bytes": -1282,
+        "t0_exact_dup_funcs": -3,
+        "t1_alpha_dup_funcs": -3,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 5,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "Extracted shared pure-stdlib scripts/atomic_stdlib.py (rankdata, spearman_r, load_csv_rows, rewrite_clean_png_300dpi_bytes); removed top-level numpy import from demos/audio_trait_meter/render_trait_meter.py; cut AST exact/alpha dup funcs 3->0 (55->0 dup lines), raw LOC 4891->4853 (-38), nontrivial lines 3945->3873 (-72), trait meter CLI RSS 29440->15104 KiB (-48.7%), wall 0.12->0.06 s (2.0x), with 0.000e+00 max_abs_diff across all 51 trait-decoder checks."
+      ]
+    },
+    {
+      "batch": "D4",
+      "repo": "quotient-manifold-bridges",
+      "wave_t0": "W2A",
+      "reaudit_t1": "RA4",
+      "reaudit_t2": "RA_DECOMP_D4",
+      "t0_sha": "9f0de88b179d850c4f2f2168ce1e8d5717fb6bd0",
+      "t1_sha": "3c483ed6be6fb5b5773159b4caa99c8f04549e3a",
+      "t2_sha": "ee535558c801935b3afc61ea56ccae12432fdc83",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 13,
+        "insertions": 125,
+        "deletions": 31,
+        "net_lines": 94
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 87,
+        "deletions": 0,
+        "net_lines": 87
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 32.546,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 32.187,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 38,
+        "wall_ms": 33.643,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 5,
+        "raw_loc": 997,
+        "raw_bytes": 42313,
+        "stripped_loc": 454,
+        "stripped_bytes": 33523,
+        "nontrivial_funcs": 26,
+        "t0_exact_unique_funcs": 26,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 26,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 5,
+        "raw_loc": 997,
+        "raw_bytes": 42313,
+        "stripped_loc": 454,
+        "stripped_bytes": 33523,
+        "nontrivial_funcs": 26,
+        "t0_exact_unique_funcs": 26,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 26,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 3,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "ALREADY_MINIMAL_ATOMIC: 0 third-party dependencies (dependencies=[] in pyproject.toml), 0 exact/alpha duplicate functions, 0 runtime neural weights, verify-bridges CLI 19200 KiB / 0.03 s, audit-evidence CLI 19200 KiB / 0.04 s, exact Fraction rational rank + math closed-form inequalities."
+      ]
+    },
+    {
+      "batch": "D4",
+      "repo": "dickes-switch",
+      "wave_t0": "W2A",
+      "reaudit_t1": "RA4",
+      "reaudit_t2": "RA_DECOMP_D4",
+      "t0_sha": "53aa30ff468907b3f37a48a51b0ba744a6ade871",
+      "t1_sha": "85b926fd23ab55660b5c685aa7db4095baf5c858",
+      "t2_sha": "4ef96a1a531224215f7918de60f1510ec4ee3c57",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 8,
+        "insertions": 137,
+        "deletions": 9,
+        "net_lines": 128
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 208,
+        "deletions": 21,
+        "net_lines": 187
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 20.358,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 23.332,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 18,
+        "wall_ms": 22.798,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 7,
+        "raw_loc": 1692,
+        "raw_bytes": 74149,
+        "stripped_loc": 979,
+        "stripped_bytes": 50607,
+        "nontrivial_funcs": 51,
+        "t0_exact_unique_funcs": 51,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 51,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 7,
+        "raw_loc": 1718,
+        "raw_bytes": 75026,
+        "stripped_loc": 1003,
+        "stripped_bytes": 51393,
+        "nontrivial_funcs": 52,
+        "t0_exact_unique_funcs": 52,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 52,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 26,
+        "raw_bytes": 877,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 5,
+        "T1_NGRAM_LUT": 2,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "Replaced brute-force O(n!*n) itertools.permutations in scripts/pwo_stagger_pruner.py with a 9-bit integer bitmask DAG topological automaton (n=6: 0.497->0.031 ms, 16.3x; n=9: 289.854->0.128 ms, 2265.5x; bit-exact PWOPruneReport parity across 6 test cases) and upgraded explore_tangent_sheaf BFS in scripts/chemistry_eprocess_sheaf_poppers.py from list.pop(0) O(N) to collections.deque.popleft() O(1). Zero third-party Python deps; native CUDA half2-SHMEM LUT kernel intact."
+      ]
+    },
+    {
+      "batch": "D4",
+      "repo": "gutenbergs-slide-deck",
+      "wave_t0": "W2A",
+      "reaudit_t1": "RA4",
+      "reaudit_t2": "RA_DECOMP_D4",
+      "t0_sha": "c72c258782cabb5dab2f5a636b0b5e90d2321e15",
+      "t1_sha": "923e79f65577d48439408f55b5025b739c54eb79",
+      "t2_sha": "7df67f4897e0e25b339df347212579bf3b6116a4",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 3,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 6,
+        "insertions": 158,
+        "deletions": 9,
+        "net_lines": 149
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 120,
+        "deletions": 0,
+        "net_lines": 120
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 51.891,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 38.885,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 30,
+        "wall_ms": 39.216,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 7,
+        "raw_loc": 1427,
+        "raw_bytes": 48601,
+        "stripped_loc": 647,
+        "stripped_bytes": 37528,
+        "nontrivial_funcs": 41,
+        "t0_exact_unique_funcs": 41,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 41,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 7,
+        "raw_loc": 1427,
+        "raw_bytes": 48601,
+        "stripped_loc": 647,
+        "stripped_bytes": 37528,
+        "nontrivial_funcs": 41,
+        "t0_exact_unique_funcs": 41,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 41,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 4,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "ALREADY_MINIMAL_ATOMIC: 0 third-party runtime dependencies (dependencies=[] in pyproject.toml), 0 exact/alpha duplicate functions, 0 runtime neural weights, priors CLI 19456 KiB / 0.05 s, graph CLI 19712 KiB / 0.05 s, all 15 sealed 0444 evidence/*.json files strictly untouched."
+      ]
+    },
+    {
+      "batch": "D4",
+      "repo": "verified-quotient-sheaf-tlpq",
+      "wave_t0": "W1A",
+      "reaudit_t1": "RA3",
+      "reaudit_t2": "RA_DECOMP_D4",
+      "t0_sha": "6140034e8db6d98dc97f48cf84d7cd6036f18c28",
+      "t1_sha": "98296009240deeaf668c8d1f9e4c5dc81f66debb",
+      "t2_sha": "44279c577b73e2fe6641d1f5487a7871d655cae2",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 6,
+        "insertions": 255,
+        "deletions": 24,
+        "net_lines": 231
+      },
+      "git_t1_to_t2": {
+        "files_changed": 5,
+        "insertions": 162,
+        "deletions": 65,
+        "net_lines": 97
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 14.27,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 13.757,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 13.112,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 1,
+        "raw_loc": 740,
+        "raw_bytes": 33978,
+        "stripped_loc": 486,
+        "stripped_bytes": 25479,
+        "nontrivial_funcs": 19,
+        "t0_exact_unique_funcs": 19,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 19,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 1,
+        "raw_loc": 758,
+        "raw_bytes": 34677,
+        "stripped_loc": 505,
+        "stripped_bytes": 26174,
+        "nontrivial_funcs": 19,
+        "t0_exact_unique_funcs": 19,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 19,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 18,
+        "raw_bytes": 699,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "Removed numpy dependency completely from experiments/verify_tlpq_sheaf.py and made matplotlib strictly optional (--no-plot + graceful fallback), dropping third-party Python deps 2->0, peak self RSS 85.25->22.75 MiB (-73.3%), and full wall time 3.046->0.717 s (4.25x) while passing 6/6 pre-registered gates with exact H5 Loopy-BP parity (0.3947) and H6 512/512 Icarus==Python (checksum=4420) + Yosys 6 SB_LUT4 / 21 CMOS-2 / 0 FF / 0 mul. PREREGISTRATION.json and Verilog RTL untouched."
+      ]
+    },
+    {
+      "batch": "D5",
+      "repo": "frm-experiment-viewer",
+      "wave_t0": "W1B",
+      "reaudit_t1": "RA2",
+      "reaudit_t2": "RA_DECOMP_D5",
+      "t0_sha": "466e28cc583327e6525740cc0687f0ccc7a4c3c1",
+      "t1_sha": "47820bc3acd70e9f0586f1a6da83b60c5aa43960",
+      "t2_sha": "7bef79604f92cc57c463f209fece4738840fd75f",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C2_FOUR_STATE_M92_UNKNOWNS",
+        "C4_LOCAL_CHART_NO_FLAT_PLATONIC"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 1,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 8,
+        "insertions": 115,
+        "deletions": 37,
+        "net_lines": 78
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 280,
+        "deletions": 18,
+        "net_lines": 262
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 1,
+        "total_findings": 1,
+        "rule_counts": {
+          "C5_EVAL_EXEC": 1
+        },
+        "wall_ms": 11.27,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 2,
+        "total_findings": 2,
+        "rule_counts": {
+          "C5_EVAL_EXEC": 2
+        },
+        "wall_ms": 12.785,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 15,
+        "wall_ms": 12.621,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 6,
+        "raw_loc": 1042,
+        "raw_bytes": 73082,
+        "stripped_loc": 227,
+        "stripped_bytes": 65798,
+        "nontrivial_funcs": 11,
+        "t0_exact_unique_funcs": 11,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 11,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 6,
+        "raw_loc": 1056,
+        "raw_bytes": 73752,
+        "stripped_loc": 226,
+        "stripped_bytes": 66415,
+        "nontrivial_funcs": 11,
+        "t0_exact_unique_funcs": 11,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 11,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 14,
+        "raw_bytes": 670,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "Replaced dynamic Python eval() in frm_experiment_viewer/polytope.py (compute_cut_slack, eval_polytope) with T1 O(1) static _CUT_PREDICATES dispatch table; 18.74x latency speedup (668.40 us -> 35.66 us/call, -94.66%), C5_EVAL_EXEC WARN 2 -> 0, bit-exact JSON SHA-256 parity across all_cuts/subset/empty."
+      ]
+    },
+    {
+      "batch": "D5",
+      "repo": "contact-seams-vs-1bit-universal",
+      "wave_t0": "W1B",
+      "reaudit_t1": "RA2",
+      "reaudit_t2": "RA_DECOMP_D5",
+      "t0_sha": "9e2b4b0c3b10c9a3350881caed7d54325c2bd36f",
+      "t1_sha": "e3960d507640d5b268510e628220a1cbe30c75b6",
+      "t2_sha": "151089c4fa3cf0722508315c3df3c530830a86b8",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2_FOUR_STATE_M92_UNKNOWNS"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 7,
+        "insertions": 163,
+        "deletions": 35,
+        "net_lines": 128
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 204,
+        "deletions": 8,
+        "net_lines": 196
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 15.492,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 14.768,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 9,
+        "wall_ms": 15.262,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 2,
+        "raw_loc": 655,
+        "raw_bytes": 37732,
+        "stripped_loc": 410,
+        "stripped_bytes": 32508,
+        "nontrivial_funcs": 17,
+        "t0_exact_unique_funcs": 17,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 17,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 2,
+        "raw_loc": 657,
+        "raw_bytes": 37721,
+        "stripped_loc": 410,
+        "stripped_bytes": 32495,
+        "nontrivial_funcs": 17,
+        "t0_exact_unique_funcs": 17,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 17,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 2,
+        "raw_bytes": -11,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 0,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "Pushed CS-T1/T2/T3/T6 in scripts/run_contact_vs_1bit_audit.py down to T2 pure Python stdlib (replaced np.mean with sum/len, removed dead np.random.default_rng in CS-T6, lazy-imported NumPy in CS-T5 permutation loop and PIL in render_proof_png/load_font); RSS cut 40,148 KB -> 19,456 KB (-51.54%), wall 0.15s -> 0.10s, 100% exact parity on CS-T1..T6."
+      ]
+    },
+    {
+      "batch": "D5",
+      "repo": "sparse-species-prior-charts",
+      "wave_t0": "W1B",
+      "reaudit_t1": "RA2",
+      "reaudit_t2": "RA_DECOMP_D5",
+      "t0_sha": "df9b06cda041ba5dedc3cb10ce2d987bed01a033",
+      "t1_sha": "9506fe6ddd40c478c75ead6ea1906cc593c1e890",
+      "t2_sha": "d7224d8da747ae15e7c53ffc8e80af736cfb3daa",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2_FOUR_STATE_M92_UNKNOWNS"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 6,
+        "insertions": 78,
+        "deletions": 14,
+        "net_lines": 64
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 178,
+        "deletions": 7,
+        "net_lines": 171
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 16.583,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 15.337,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 9,
+        "wall_ms": 15.453,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 2,
+        "raw_loc": 654,
+        "raw_bytes": 36763,
+        "stripped_loc": 398,
+        "stripped_bytes": 31526,
+        "nontrivial_funcs": 12,
+        "t0_exact_unique_funcs": 12,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 12,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 2,
+        "raw_loc": 659,
+        "raw_bytes": 36792,
+        "stripped_loc": 401,
+        "stripped_bytes": 31553,
+        "nontrivial_funcs": 12,
+        "t0_exact_unique_funcs": 12,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 12,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 5,
+        "raw_bytes": 29,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 0,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "Pushed scripts/verify_species_prior.py default verifier down to T2 pure Python stdlib by lazy-importing run_benchmark under --recompute only (RSS 39,168 KB -> 19,260 KB, -50.83%; wall 0.10s -> 0.03s, 3.33x faster); isolated Pillow imports inside render_proof_png/load_font in scripts/run_species_prior_benchmark.py (MVP-T4 RSS 54,436 KB -> 49,112 KB, -9.78%) and removed unused collections.Counter."
+      ]
+    },
+    {
+      "batch": "D5",
+      "repo": "hubbles-imax",
+      "wave_t0": "W1A",
+      "reaudit_t1": "RA3",
+      "reaudit_t2": "RA_DECOMP_D5",
+      "t0_sha": "976e516ea4c301dbbb1e4cb652c0b7cacc4bb03e",
+      "t1_sha": "3a318c1041dd674255b75efad8fc487f50b592a1",
+      "t2_sha": "6b78c156bb33222bb08fd004201b93ffc9eb7d77",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 8,
+        "insertions": 177,
+        "deletions": 39,
+        "net_lines": 138
+      },
+      "git_t1_to_t2": {
+        "files_changed": 10,
+        "insertions": 2124,
+        "deletions": 118,
+        "net_lines": 2006
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 1,
+        "total_findings": 1,
+        "rule_counts": {
+          "C4_HYPE_ADJECTIVE": 1
+        },
+        "wall_ms": 146.741,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 149.019,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 70,
+        "wall_ms": 153.784,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 22,
+        "raw_loc": 10700,
+        "raw_bytes": 490291,
+        "stripped_loc": 5819,
+        "stripped_bytes": 349690,
+        "nontrivial_funcs": 202,
+        "t0_exact_unique_funcs": 198,
+        "t0_exact_dup_funcs": 4,
+        "t1_alpha_unique_funcs": 197,
+        "t1_alpha_dup_funcs": 5,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 23,
+        "raw_loc": 10672,
+        "raw_bytes": 488589,
+        "stripped_loc": 5793,
+        "stripped_bytes": 347861,
+        "nontrivial_funcs": 197,
+        "t0_exact_unique_funcs": 197,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 197,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 1,
+        "raw_loc": -28,
+        "raw_bytes": -1702,
+        "t0_exact_dup_funcs": -4,
+        "t1_alpha_dup_funcs": -5,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 0,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 42,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "Consolidated duplicated collect_host_env (3 copies x 29 LOC) and alpha-duplicated rand_orthonormal (4 copies x 6 LOC) across exp01/02/03/06/08/09/20 into T2 pure-stdlib + lazy-NumPy experiments/_common.py; t0_exact_dup_funcs 4 -> 0, t1_alpha_dup_funcs 5 -> 0, -70 duplicate nontrivial lines, -1,702 raw bytes, exp09 preserved 0-NumPy and passed live C99 zero-mul objdump audit; all 19 C99/Verilog RTL files preserved untouched at T2."
+      ]
+    },
+    {
+      "batch": "D5",
+      "repo": "davincis-manifold-art-emporium",
+      "wave_t0": "W1A",
+      "reaudit_t1": "RA3",
+      "reaudit_t2": "RA_DECOMP_D5",
+      "t0_sha": "05a2a59ad584173356db52b7db0291cabceebf30",
+      "t1_sha": "dae64cba2231fdcdadef937c5d42c5eff3a0a244",
+      "t2_sha": "121260cf0b5312d55c174cdc4cc0e361c2178a52",
+      "status_raw": "PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 5,
+        "insertions": 31,
+        "deletions": 16,
+        "net_lines": 15
+      },
+      "git_t1_to_t2": {
+        "files_changed": 5,
+        "insertions": 1332,
+        "deletions": 34,
+        "net_lines": 1298
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 106.019,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 107.814,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 39,
+        "wall_ms": 111.361,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 24,
+        "raw_loc": 6419,
+        "raw_bytes": 315572,
+        "stripped_loc": 2959,
+        "stripped_bytes": 242283,
+        "nontrivial_funcs": 118,
+        "t0_exact_unique_funcs": 117,
+        "t0_exact_dup_funcs": 1,
+        "t1_alpha_unique_funcs": 117,
+        "t1_alpha_dup_funcs": 1,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 24,
+        "raw_loc": 6414,
+        "raw_bytes": 315431,
+        "stripped_loc": 2948,
+        "stripped_bytes": 242036,
+        "nontrivial_funcs": 117,
+        "t0_exact_unique_funcs": 117,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 117,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": -5,
+        "raw_bytes": -141,
+        "t0_exact_dup_funcs": -1,
+        "t1_alpha_dup_funcs": -1,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 7,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 16,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {},
+      "pushdown_notes": [
+        "Consolidated duplicated write_wav PCM16 encoder across experiments/generate_foveal_babelfish_demos.py and experiments/generate_playable_showcases.py into shared T2 write_wav_mono_pcm16(path, samples, sr=SR, headroom=0.90) in davincis_sound_deck/orchestral_manifold.py; t0_exact_dup_funcs 1 -> 0, t1_alpha_dup_funcs 1 -> 0, -10 duplicate nontrivial lines, byte-exact WAV PCM16 parity preserved for both 0.90 and 0.92 headroom."
+      ]
+    },
+    {
+      "batch": "D6",
+      "repo": "platonic-dit-vit-laces",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA6",
+      "reaudit_t2": "RA_DECOMP_D6",
+      "t0_sha": "738cab339669cae4ad36907835737117e1c091e9",
+      "t1_sha": "d5bd3747e999280f251c2a9146c83c8f6d873932",
+      "t2_sha": "a90d1a5b48508119666e61fee05f1b7db0df9d0a",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 3,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 8,
+        "insertions": 377,
+        "deletions": 34,
+        "net_lines": 343
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 153,
+        "deletions": 15,
+        "net_lines": 138
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 2,
+        "total_findings": 2,
+        "rule_counts": {
+          "C2_MISSING_UNKNOWNS_DISCLOSURE": 1,
+          "C5_STUB_LICENSE": 1
+        },
+        "wall_ms": 4.995,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 7.051,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 7.404,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 374,
+        "raw_bytes": 15309,
+        "stripped_loc": 184,
+        "stripped_bytes": 12480,
+        "nontrivial_funcs": 11,
+        "t0_exact_unique_funcs": 11,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 11,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 378,
+        "raw_bytes": 15457,
+        "stripped_loc": 187,
+        "stripped_bytes": 12544,
+        "nontrivial_funcs": 11,
+        "t0_exact_unique_funcs": 11,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 11,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 4,
+        "raw_bytes": 148,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 0,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 4,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "art_exact_match": true,
+        "lowdin_max_abs_diff": 0.0,
+        "workload": "512x512 RGB synthetic notan circle (CPU)",
+        "t1_ms": 54.827,
+        "t2_ms": 53.805,
+        "speedup_x": 1.019,
+        "t1_peak_traced_mb": 45.268,
+        "t2_peak_traced_mb": 40.12,
+        "peak_ram_reduction_pct": 11.37
+      },
+      "pushdown_notes": [
+        "art_theory_pre1999.py:evaluate_pre1999_art_theory (deduplicated grad, 1D row/col sum projection replacing O(H*W) 2D mgrid, masked arctan2)",
+        "nogood_flea.py:lowdin_nram_orthogonalize (broadcast column scaling replacing np.diag allocation)"
+      ]
+    },
+    {
+      "batch": "D6",
+      "repo": "platonic-music-vae",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA6",
+      "reaudit_t2": "RA_DECOMP_D6",
+      "t0_sha": "837695197c2f49ac1675cca9d1f300f85c0f62d5",
+      "t1_sha": "acb088d2468befcffc7537463c0423a379176405",
+      "t2_sha": "63c8aff01e0cf040452cec93facc11333515e514",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 4,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 8,
+        "insertions": 334,
+        "deletions": 22,
+        "net_lines": 312
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 149,
+        "deletions": 14,
+        "net_lines": 135
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 2,
+        "total_findings": 2,
+        "rule_counts": {
+          "C2_MISSING_UNKNOWNS_DISCLOSURE": 1,
+          "C5_STUB_LICENSE": 1
+        },
+        "wall_ms": 3.036,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 5.584,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 9,
+        "wall_ms": 5.346,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 3,
+        "raw_loc": 159,
+        "raw_bytes": 7284,
+        "stripped_loc": 112,
+        "stripped_bytes": 5970,
+        "nontrivial_funcs": 6,
+        "t0_exact_unique_funcs": 6,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 6,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 3,
+        "raw_loc": 180,
+        "raw_bytes": 8072,
+        "stripped_loc": 129,
+        "stripped_bytes": 6607,
+        "nontrivial_funcs": 8,
+        "t0_exact_unique_funcs": 8,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 8,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 21,
+        "raw_bytes": 788,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 0,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "waveform_max_abs_diff": 0.0,
+        "workload": "1.0s 48kHz mono encode+decode (5 reps CPU, warm T1 LUT)",
+        "t1_ms": 16.546,
+        "t2_ms": 6.7,
+        "speedup_x": 2.469
+      },
+      "pushdown_notes": [
+        "audio_vae.py:_cached_htk_mel_lut & _cached_hann_window (T2->T1 immutable LRU LUTs eliminating per-call 128x1025 SVD np.linalg.pinv)",
+        "audio_vae.py:encode_audio_latent (zero-copy sliding_window_view framing)"
+      ]
+    },
+    {
+      "batch": "D6",
+      "repo": "platonic-te-vae",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA6",
+      "reaudit_t2": "RA_DECOMP_D6",
+      "t0_sha": "ca92d7786426698926f60d962b05db2e8569ad17",
+      "t1_sha": "241bf8b9fea90f04585e83c6ee921e2347b79200",
+      "t2_sha": "5638a17ba28dcdb8597d6a7b672d1df01ab16ffd",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2",
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 9,
+        "insertions": 322,
+        "deletions": 18,
+        "net_lines": 304
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 186,
+        "deletions": 8,
+        "net_lines": 178
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 2,
+        "total_findings": 2,
+        "rule_counts": {
+          "C2_MISSING_UNKNOWNS_DISCLOSURE": 1,
+          "C5_STUB_LICENSE": 1
+        },
+        "wall_ms": 4.468,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 5.915,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 6.238,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 249,
+        "raw_bytes": 10066,
+        "stripped_loc": 151,
+        "stripped_bytes": 8669,
+        "nontrivial_funcs": 12,
+        "t0_exact_unique_funcs": 12,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 12,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 274,
+        "raw_bytes": 10967,
+        "stripped_loc": 173,
+        "stripped_bytes": 9380,
+        "nontrivial_funcs": 12,
+        "t0_exact_unique_funcs": 12,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 12,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 25,
+        "raw_bytes": 901,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "cb_exact_match": true,
+        "frac_exact_entries": 1.0,
+        "mse_t1": 0.000334463,
+        "mse_t2": 0.000334463,
+        "rel_mse_diff": 0.0,
+        "workload": "256x1024 float32 Gaussian matrix (3 reps CPU)",
+        "t1_ms": 231.865,
+        "t2_ms": 16.272,
+        "speedup_x": 14.25,
+        "t1_peak_traced_mb": 101.732,
+        "t2_peak_traced_mb": 26.79,
+        "peak_ram_reduction_x": 3.797
+      },
+      "pushdown_notes": [
+        "quant.py:_cached_weyl_a2_lut (T2->T1 frozen 64x2 hexagonal lattice codebook + cb_t + cb_norm2 LUT)",
+        "quant.py:quant_weyl_a2_3bpw (64-row chunked BLAS cb_norm2 - 2*(gn @ cb_t) eliminating 5D [R,G,32,64,2] broadcast tensor)"
+      ]
+    },
+    {
+      "batch": "D6",
+      "repo": "open-voice-bank",
+      "wave_t0": "W3B",
+      "reaudit_t1": "RA8",
+      "reaudit_t2": "RA_DECOMP_D6",
+      "t0_sha": "60aeb8f5e7fa92f26f7d09247196bef1434b6915",
+      "t1_sha": "f004777c578a9767ebf4a95cb762fdb8789d078f",
+      "t2_sha": "21b354bb3397adf50b035c480aa809c1ef2a308a",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 71,
+        "deletions": 16,
+        "net_lines": 55
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 383,
+        "deletions": 19,
+        "net_lines": 364
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 3,
+        "total_findings": 3,
+        "rule_counts": {
+          "C5_INTERNAL_MOUNT_LEAK": 3
+        },
+        "wall_ms": 55.761,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 54.754,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 25,
+        "wall_ms": 56.072,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 13,
+        "raw_loc": 5481,
+        "raw_bytes": 196743,
+        "stripped_loc": 1923,
+        "stripped_bytes": 137083,
+        "nontrivial_funcs": 72,
+        "t0_exact_unique_funcs": 72,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 72,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 13,
+        "raw_loc": 5534,
+        "raw_bytes": 198486,
+        "stripped_loc": 1957,
+        "stripped_bytes": 138313,
+        "nontrivial_funcs": 76,
+        "t0_exact_unique_funcs": 76,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 76,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 53,
+        "raw_bytes": 1743,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 0,
+        "T1_NGRAM_LUT": 3,
+        "T2_LOW_LEVEL_KERNEL": 7,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 3
+      },
+      "verified_deltas": {
+        "master_5s_max_abs_diff": 0.0,
+        "master_5s_qa_exact": true,
+        "master_5s_t1_ms": 16.671,
+        "master_5s_t2_ms": 3.364,
+        "master_5s_speedup_x": 4.956,
+        "master_30s_max_abs_diff": 0.0,
+        "master_30s_qa_exact": true,
+        "master_30s_t1_ms": 98.102,
+        "master_30s_t2_ms": 19.327,
+        "master_30s_speedup_x": 5.076,
+        "pron_exact": true,
+        "pron_200_t1_ms": 13.188,
+        "pron_200_t2_ms": 6.477,
+        "pron_speedup_x": 2.036
+      },
+      "pushdown_notes": [
+        "audio_dsp.py:_cached_hp_block_kernel & _highpass_1pole_block_fft (replaced CPython per-sample 40Hz IIR for-loop in unclipped_master with T1-cached block-FFT prefix recurrence)",
+        "pronunciation.py:_compile_word_pat & _compile_pattern (T1 LRU-cached regex FSAs)"
+      ]
+    },
+    {
+      "batch": "D6",
+      "repo": "atlas-microfiche-fleas",
+      "wave_t0": "W3B",
+      "reaudit_t1": "RA8",
+      "reaudit_t2": "RA_DECOMP_D6",
+      "t0_sha": "d8033313c944a5e888fcdbeaada9a786c9025159",
+      "t1_sha": "8f5e08cd4e8cdf8a3106279d3b36b8b6bab61aac",
+      "t2_sha": "869b2881be94be11778cd0aa605aef7398a4830d",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 6,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 5,
+        "insertions": 60,
+        "deletions": 50,
+        "net_lines": 10
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 469,
+        "deletions": 74,
+        "net_lines": 395
+      },
+      "k0_scan_t0": {
+        "fail_count": 4,
+        "warn_count": 0,
+        "total_findings": 4,
+        "rule_counts": {
+          "C1_EXACT_ZERO_P_ROUNDING": 4
+        },
+        "wall_ms": 34.605,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 4,
+        "warn_count": 0,
+        "total_findings": 4,
+        "rule_counts": {
+          "C1_EXACT_ZERO_P_ROUNDING": 4
+        },
+        "wall_ms": 34.107,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 44,
+        "wall_ms": 36.676,
+        "overall": "FAIL",
+        "fail_count": 4,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 4,
+        "warn_count": 0,
+        "rule_counts": {
+          "C1_EXACT_ZERO_P_ROUNDING": 4
+        },
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {
+          "C1_EXACT_ZERO_P_ROUNDING": 4
+        }
+      },
+      "sieve_t1": {
+        "py_files": 11,
+        "raw_loc": 2468,
+        "raw_bytes": 88275,
+        "stripped_loc": 1012,
+        "stripped_bytes": 53891,
+        "nontrivial_funcs": 59,
+        "t0_exact_unique_funcs": 59,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 59,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 11,
+        "raw_loc": 2578,
+        "raw_bytes": 91699,
+        "stripped_loc": 1063,
+        "stripped_bytes": 56197,
+        "nontrivial_funcs": 65,
+        "t0_exact_unique_funcs": 65,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 65,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 110,
+        "raw_bytes": 3424,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 9,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "router_64dom_exact_match": true,
+        "router_build_t1_ms": 102.525,
+        "router_build_t2_ms": 73.904,
+        "router_build_speedup_x": 1.387,
+        "router_route_t1_ms": 86.003,
+        "router_route_t2_ms": 43.033,
+        "router_route_speedup_x": 1.999,
+        "vocoder_200f_max_abs_diff": 9.313e-09,
+        "vocoder_200f_t1_ms": 33.101,
+        "vocoder_200f_t2_ms": 24.953,
+        "vocoder_speedup_x": 1.327
+      },
+      "pushdown_notes": [
+        "belnap_router.py:BelnapZipfianRouter (single struct.pack + precomputed _tok_sigs_by_order/_byte_sigs_by_order reused across 50%-stride subwindows)",
+        "cleanroom_tts.py:_cached_mel_filterbank, _cached_vocoder_lut & vocode_64band_minphase_24k (T1 cached Mel/Hann/lift LUTs + batched vectorized FFT minimum-phase vocoding)"
+      ]
+    },
+    {
+      "batch": "D7",
+      "repo": "1-bit-palooza",
+      "wave_t0": "W4A",
+      "reaudit_t1": "RA9",
+      "reaudit_t2": "RA_DECOMP_D7",
+      "t0_sha": "96b4e167b342b48092024c4525ce50d21bad5fa3",
+      "t1_sha": "7c95287f4406a2ac209127c18a5a37acffc62020",
+      "t2_sha": "81b2ba47cfdf16c2bf64ec949dd0a6740f0024de",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C4",
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 35,
+        "deletions": 12,
+        "net_lines": 23
+      },
+      "git_t1_to_t2": {
+        "files_changed": 6,
+        "insertions": 765,
+        "deletions": 23,
+        "net_lines": 742
+      },
+      "k0_scan_t0": {
+        "fail_count": 1,
+        "warn_count": 0,
+        "total_findings": 1,
+        "rule_counts": {
+          "C5_HOME_PATH_LEAK": 1
+        },
+        "wall_ms": 11.661,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 10.613,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 24,
+        "wall_ms": 13.877,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 6,
+        "raw_loc": 437,
+        "raw_bytes": 14362,
+        "stripped_loc": 190,
+        "stripped_bytes": 8497,
+        "nontrivial_funcs": 13,
+        "t0_exact_unique_funcs": 13,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 13,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 6,
+        "raw_loc": 625,
+        "raw_bytes": 21555,
+        "stripped_loc": 292,
+        "stripped_bytes": 14042,
+        "nontrivial_funcs": 16,
+        "t0_exact_unique_funcs": 16,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 16,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 188,
+        "raw_bytes": 7193,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 3,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "rans_encode_65536_ms": {
+          "t1_python": 10.663,
+          "t2_python": 9.315,
+          "t2_c99": 0.2515,
+          "speedup_c99_vs_t1": 42.4
+        },
+        "rans_decode_65536_ms": {
+          "t1_python": 9.99,
+          "t2_python": 10.436,
+          "t2_c99": 0.3171,
+          "speedup_c99_vs_t1": 31.5
+        },
+        "utf8_scan_57000B_ms": {
+          "t1_python": 4.249,
+          "t2_python_lut": 4.466,
+          "t2_c99_lut": 0.08962,
+          "speedup_c99_vs_t1": 47.4
+        },
+        "q1632_4096x8_ms": {
+          "t1_numpy": 2.111,
+          "t2_c99": 0.607,
+          "speedup_c99_vs_t1": 3.48
+        },
+        "parity": "0-bit exact blob and SHA-256 parity across all 4 seams"
+      },
+      "pushdown_notes": [
+        "Pushed utf8_next_state to a 4x256 (1024-byte) T1 LUT with cached read-only masks; hoisted rans_encode x_max base and slice-broadcast rans_decode slot_to_sym; added zero-dependency C99 T1/T2 microkernel library csrc/onebit_palooza_kernels.c (20,200 B compiled .so, 0 committed binaries) verified bit-exact via ctypes across all 4 seams."
+      ]
+    },
+    {
+      "batch": "D7",
+      "repo": "monkey-musings",
+      "wave_t0": "W4B",
+      "reaudit_t1": "RA10",
+      "reaudit_t2": "RA_DECOMP_D7",
+      "t0_sha": "d205b06522e0ce0e11b23b044c2994705cb068e5",
+      "t1_sha": "0f16732d1287ed3c67eb842503d07be69c2fa699",
+      "t2_sha": "725b3f217b96a1533d3b6cf1f20448fc94b21cdb",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 1,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 16,
+        "insertions": 58,
+        "deletions": 41,
+        "net_lines": 17
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 251,
+        "deletions": 4,
+        "net_lines": 247
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 331.382,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 331.493,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 250,
+        "wall_ms": 330.418,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 14,
+        "raw_loc": 4790,
+        "raw_bytes": 235462,
+        "stripped_loc": 2695,
+        "stripped_bytes": 198012,
+        "nontrivial_funcs": 84,
+        "t0_exact_unique_funcs": 83,
+        "t0_exact_dup_funcs": 1,
+        "t1_alpha_unique_funcs": 83,
+        "t1_alpha_dup_funcs": 1,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 14,
+        "raw_loc": 4790,
+        "raw_bytes": 235462,
+        "stripped_loc": 2695,
+        "stripped_bytes": 198012,
+        "nontrivial_funcs": 84,
+        "t0_exact_unique_funcs": 83,
+        "t0_exact_dup_funcs": 1,
+        "t1_alpha_unique_funcs": 83,
+        "t1_alpha_dup_funcs": 1,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 7,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 5,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "code_changes": "none (documentation count sync 325->326 + SUBSTRATE_DECOMPOSITION.json + root SHA256SUMS.txt)",
+        "subdirectory_sha256sums_verified": "11/11 PASS"
+      },
+      "pushdown_notes": [
+        "ALREADY_MINIMAL_ATOMIC: 16 Lean 4.36.0 suites + 9 paper-local Lean suites (T0), Circom 2.1.6 Groth16 + Solidity 0.8.24 verifiers (T0/T2), pure-stdlib SQLite SHA-256 hash-chained ledger (T0/T2), three native C++20 10B sweep kernels (T2), and pure-stdlib/NumPy paper verifiers and quickstart (T2). Zero executable T3 neural models. Single 5-line find_single duplicate intentionally retained to preserve standalone paper packages and 11/11 subdirectory SHA256SUMS.txt manifests. Updated root SHA256SUMS.txt (325 -> 326 files) and matching README.md count."
+      ]
+    },
+    {
+      "batch": "D7",
+      "repo": "enclosure-bullshit-tunnel",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA6",
+      "reaudit_t2": "RA_DECOMP_D7",
+      "t0_sha": "6ef96958fee0270d51a896ffe55f8d2e3ea2f673",
+      "t1_sha": "d2f6735213ec2b371d620bc9ef9892570a7a1ed5",
+      "t2_sha": "2913454b08487fba8a98dd57834d5de6828e57fe",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C2"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 6,
+        "insertions": 76,
+        "deletions": 52,
+        "net_lines": 24
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 167,
+        "deletions": 0,
+        "net_lines": 167
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 11.834,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 11.708,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 13,
+        "wall_ms": 12.006,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 854,
+        "raw_bytes": 32886,
+        "stripped_loc": 282,
+        "stripped_bytes": 20251,
+        "nontrivial_funcs": 15,
+        "t0_exact_unique_funcs": 15,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 15,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 854,
+        "raw_bytes": 32886,
+        "stripped_loc": 282,
+        "stripped_bytes": 20251,
+        "nontrivial_funcs": 15,
+        "t0_exact_unique_funcs": 15,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 15,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 3,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "code_changes": "none (SUBSTRATE_DECOMPOSITION.json + regenerated SHA256SUMS.txt)",
+        "sealed_evidence_parity": "exact dict equality against 0444 evidence/bullshit_tunnel_falsifier_results.json"
+      },
+      "pushdown_notes": [
+        "ALREADY_MINIMAL_ATOMIC: 156-line zero-axiom Lean 4 proof (T0), 0444 sealed evidence/prereg JSONs (T0), and 0.077s deterministic CPU-only NumPy/stdlib falsifier (T2) with 0 AST duplicates and 0 neural layers (T3=none). NumPy PCG64/linalg is locked by test_04_sealed_evidence_matches_live_run exact parity against 0444 sealed evidence."
+      ]
+    },
+    {
+      "batch": "D7",
+      "repo": "sliding-window-kv-radon-nikodym",
+      "wave_t0": "W3A",
+      "reaudit_t1": "RA7",
+      "reaudit_t2": "RA_DECOMP_D7",
+      "t0_sha": "7c74fdfbd2ff96c56267a21f75ef2506b8e95589",
+      "t1_sha": "b1f0a0c3ad522cfbf1bf1b04a56f0c0f8a7671b1",
+      "t2_sha": "8e5c141e45fdd66ba0027e24bad8d71086824001",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C2"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 3,
+        "insertions": 19,
+        "deletions": 10,
+        "net_lines": 9
+      },
+      "git_t1_to_t2": {
+        "files_changed": 6,
+        "insertions": 214,
+        "deletions": 19,
+        "net_lines": 195
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 8.082,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 2,
+        "total_findings": 2,
+        "rule_counts": {
+          "C5_INTERNAL_MOUNT_LEAK": 2
+        },
+        "wall_ms": 7.47,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 17,
+        "wall_ms": 8.377,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 263,
+        "raw_bytes": 9912,
+        "stripped_loc": 160,
+        "stripped_bytes": 8152,
+        "nontrivial_funcs": 10,
+        "t0_exact_unique_funcs": 10,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 10,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 307,
+        "raw_bytes": 11903,
+        "stripped_loc": 194,
+        "stripped_bytes": 9944,
+        "nontrivial_funcs": 11,
+        "t0_exact_unique_funcs": 11,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 11,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 44,
+        "raw_bytes": 1991,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "score_kv_positions_50x_L4096_W512_tau32_ms": {
+          "t1": 101.135,
+          "t2": 11.085,
+          "speedup": 9.12
+        },
+        "select_top_k_indices_50x_L4096_k1024_ms": {
+          "t1": 161.284,
+          "t2": 84.884,
+          "speedup": 1.9
+        },
+        "scan_warn_delta": "2 -> 0 (WARN -> PASS)",
+        "parity": "0-ULP bitwise identical across 12 (window, tau) regimes"
+      },
+      "pushdown_notes": [
+        "Hoisted r = exp(-1/tau) from O(L) to 1 call and cached O(1) saturated denom_w for j < L - W in score_kv_positions (cutting pow calls from L to min(L, W), 0-ULP bitwise parity); switched select_top_k_indices from O(L log L) sort to O(L log k) heapq.nsmallest; removed verbatim internal mount-path quote from README.md:21 and CENTAUR.md:32 (keeping frozen PREREG JSON byte-identical), clearing scan WARNs 2 -> 0."
+      ]
+    },
+    {
+      "batch": "D7",
+      "repo": "meredith-entropy-spec-draft",
+      "wave_t0": "W3A",
+      "reaudit_t1": "RA7",
+      "reaudit_t2": "RA_DECOMP_D7",
+      "t0_sha": "98fba7612ab4eb5885966b395824d31ad42f6996",
+      "t1_sha": "6041d3a2717b4771b63afb9107a56a362b28d6ef",
+      "t2_sha": "d2670f0992558259eeeade6f37b26a31acf15a31",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C2"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 7,
+        "insertions": 72,
+        "deletions": 38,
+        "net_lines": 34
+      },
+      "git_t1_to_t2": {
+        "files_changed": 4,
+        "insertions": 249,
+        "deletions": 20,
+        "net_lines": 229
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 7.526,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 8.738,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 17,
+        "wall_ms": 10.069,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 360,
+        "raw_bytes": 14271,
+        "stripped_loc": 250,
+        "stripped_bytes": 11318,
+        "nontrivial_funcs": 19,
+        "t0_exact_unique_funcs": 19,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 19,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 373,
+        "raw_bytes": 14873,
+        "stripped_loc": 262,
+        "stripped_bytes": 11821,
+        "nontrivial_funcs": 20,
+        "t0_exact_unique_funcs": 20,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 20,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 13,
+        "raw_bytes": 602,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "observe_100k_max_order4_cap1024": {
+          "t1_ms": 667.3,
+          "t2_ms": 339.593,
+          "speedup": 1.97,
+          "t1_cur_bytes": 883048,
+          "t2_cur_bytes": 97304,
+          "ram_reduction_ratio": 9.07,
+          "t1_history_len": 100000,
+          "t2_history_len": 4
+        },
+        "parity": "bit-exact propose([253,254,255,256], gamma=4) == [0, 1, 2, 3]"
+      },
+      "pushdown_notes": [
+        "Replaced unbounded O(T) List[int] _history in MeredithMarkovRecycler with bounded O(max_order) tuple ring window + single tail-tuple slice in predict_next + bounded deque in propose, cutting tracemalloc RAM 9.07x (-88.98%) at 100k tokens (O(T) -> O(1) history space) and speeding up observe() 1.97x with bit-exact prediction parity."
+      ]
+    },
+    {
+      "batch": "D8",
+      "repo": "platos-flashlight-audio-manifold-demos",
+      "wave_t0": "W3B",
+      "reaudit_t1": "RA8",
+      "reaudit_t2": "RA_DECOMP_D8",
+      "t0_sha": "5c8fbd6bdae95ec453140d1f5ebd336046337d0a",
+      "t1_sha": "a5aac862154a00051d57e1bc055d75dd36a8e244",
+      "t2_sha": "775ad894bbbf217f6bbc19c31502e5dfece82573",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C1"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 6,
+        "insertions": 60,
+        "deletions": 33,
+        "net_lines": 27
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 203,
+        "deletions": 20,
+        "net_lines": 183
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 81.176,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 76.85,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 18,
+        "wall_ms": 84.709,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 2,
+        "raw_loc": 479,
+        "raw_bytes": 16317,
+        "stripped_loc": 249,
+        "stripped_bytes": 11211,
+        "nontrivial_funcs": 15,
+        "t0_exact_unique_funcs": 15,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 15,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 2,
+        "raw_loc": 524,
+        "raw_bytes": 18156,
+        "stripped_loc": 262,
+        "stripped_bytes": 12186,
+        "nontrivial_funcs": 15,
+        "t0_exact_unique_funcs": 15,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 15,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 45,
+        "raw_bytes": 1839,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "report_exact_match": true,
+        "workload": "Full repo verify_archive() interleaved 5 reps on warm OS page cache (CPU)",
+        "hashes_t1": 664,
+        "hashes_t2": 352,
+        "t1_ms": 129.39,
+        "t2_ms": 106.6,
+        "speedup_x": 1.214
+      },
+      "pushdown_notes": [
+        "verify_archive.py:compute_sha256 (C-level hashlib.file_digest + optional resolved-path T0 digest_cache)",
+        "verify_archive.py:verify_archive & verify_* (shared per-run T0 SHA-256 table eliminating 312 redundant audio file hashes per run)"
+      ]
+    },
+    {
+      "batch": "D8",
+      "repo": "muse-glimmer-1p5-30b-platos-key-audit",
+      "wave_t0": "W3B",
+      "reaudit_t1": "RA8",
+      "reaudit_t2": "RA_DECOMP_D8",
+      "t0_sha": "179f526a8614fae6d80c75e9817e912005b87e46",
+      "t1_sha": "244ff87349a0bbdc94f856bdf3940aa2741ddcb8",
+      "t2_sha": "8ad9709bc9f6b513b16b33c63753e1a264cd80f0",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 13,
+        "deletions": 11,
+        "net_lines": 2
+      },
+      "git_t1_to_t2": {
+        "files_changed": 5,
+        "insertions": 482,
+        "deletions": 98,
+        "net_lines": 384
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 62.503,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 55.009,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 24,
+        "wall_ms": 57.637,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 6,
+        "raw_loc": 3916,
+        "raw_bytes": 136612,
+        "stripped_loc": 1349,
+        "stripped_bytes": 91787,
+        "nontrivial_funcs": 46,
+        "t0_exact_unique_funcs": 46,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 46,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 6,
+        "raw_loc": 3912,
+        "raw_bytes": 136553,
+        "stripped_loc": 1348,
+        "stripped_bytes": 91768,
+        "nontrivial_funcs": 46,
+        "t0_exact_unique_funcs": 46,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 46,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": -4,
+        "raw_bytes": -59,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 0,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 6,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "dequant_max_abs_diff": 0.0,
+        "dequant_uint32_bit_exact": true,
+        "workload": "16,777,216-element (4096x4096) synthetic random blocks on CPU (5 reps median + tracemalloc)",
+        "q4k_t1_ms": 60.52,
+        "q4k_t2_ms": 46.17,
+        "q4k_speedup_x": 1.311,
+        "q4k_t1_peak_mb": 89.69,
+        "q4k_t2_peak_mb": 81.28,
+        "q6k_t1_ms": 167.59,
+        "q6k_t2_ms": 75.89,
+        "q6k_speedup_x": 2.208,
+        "q6k_t1_peak_mb": 96.73,
+        "q6k_t2_peak_mb": 82.05,
+        "q41_t1_ms": 82.6,
+        "q41_t2_ms": 43.27,
+        "q41_speedup_x": 1.909,
+        "q41_t1_peak_mb": 272.66,
+        "q41_t2_peak_mb": 79.7,
+        "q80_t1_ms": 32.87,
+        "q80_t2_ms": 28.75,
+        "q80_t1_peak_mb": 136.35,
+        "q80_t2_peak_mb": 69.24,
+        "loocv_100x1024_exact_match": true,
+        "loocv_t1_ms": 10.66,
+        "loocv_t2_ms": 0.61,
+        "loocv_speedup_x": 17.475
+      },
+      "pushdown_notes": [
+        "scripts/gguf_reader_q4k.py:_GGUF_SCALAR_STRUCTS & GgufReader._read_value (module-level precompiled struct.Struct T0/T1 table)",
+        "scripts/gguf_reader_q4k.py:_unpack_q4k_scales & dequantize_bytes (loop-free vectorized in-place Q4_0/Q4_1/Q8_0/Q4_K and L3-cache-tiled Q6_K)",
+        "scripts/audit_muse_glimmer_full.py:cohens_d_and_mwu (vectorized outer difference matrix replacing Python loop)",
+        "scripts/isolated_flashlight_projector_h2h.py:loocv_nearest_centroid_acc (BLAS class-sum matmul + O(1) LOO own-class subtraction)"
+      ]
+    },
+    {
+      "batch": "D8",
+      "repo": "ancient-script-and-voice-manifold-open-log",
+      "wave_t0": "W4A",
+      "reaudit_t1": "RA9",
+      "reaudit_t2": "RA_DECOMP_D8",
+      "t0_sha": "35c50113da775a37f6223d3a8ebd7f23dcc1dced",
+      "t1_sha": "06498edd850f1b99399c33226cf2e4c38cc5847a",
+      "t2_sha": "ed2867fede96c24107093723c6fbf0c45299cd18",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 3,
+      "t0_fail_checks": [
+        "C4"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 1,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 3,
+        "insertions": 50,
+        "deletions": 57,
+        "net_lines": -7
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 75,
+        "deletions": 0,
+        "net_lines": 75
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 78.212,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 89.971,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 113,
+        "wall_ms": 82.311,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "stripped_loc": 0,
+        "stripped_bytes": 0,
+        "nontrivial_funcs": 0,
+        "t0_exact_unique_funcs": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "stripped_loc": 0,
+        "stripped_bytes": 0,
+        "nontrivial_funcs": 0,
+        "t0_exact_unique_funcs": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 3,
+        "T1_NGRAM_LUT": 2,
+        "T2_LOW_LEVEL_KERNEL": 0,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "already_minimal_atomic": true,
+        "py_files": 0,
+        "static_artifacts_verified": 469,
+        "subdir_sha256_manifests_verified": 32,
+        "json_files_verified": 36
+      },
+      "pushdown_notes": []
+    },
+    {
+      "batch": "D8",
+      "repo": "monkey-primer-on-counterfactual-reality",
+      "wave_t0": "W2B",
+      "reaudit_t1": "RA5",
+      "reaudit_t2": "RA_DECOMP_D8",
+      "t0_sha": "29ffde1c25b3ffae0d4d288ab381136da9bdb92d",
+      "t1_sha": "5aabd56065f0e50f88bf4452a656d24ba6981a36",
+      "t2_sha": "9f53a68b3fcf249328cb7d0e4a414a234732c96d",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C5"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 5,
+        "insertions": 57,
+        "deletions": 15,
+        "net_lines": 42
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 165,
+        "deletions": 24,
+        "net_lines": 141
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 7.507,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 7.442,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 15,
+        "wall_ms": 8.198,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 1,
+        "raw_loc": 209,
+        "raw_bytes": 7677,
+        "stripped_loc": 147,
+        "stripped_bytes": 6927,
+        "nontrivial_funcs": 7,
+        "t0_exact_unique_funcs": 7,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 7,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 1,
+        "raw_loc": 234,
+        "raw_bytes": 8607,
+        "stripped_loc": 165,
+        "stripped_bytes": 7774,
+        "nontrivial_funcs": 7,
+        "t0_exact_unique_funcs": 7,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 7,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 25,
+        "raw_bytes": 930,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 0,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "verify_exact_pass": true,
+        "workload": "14 tracked files / 8 chapters (10 reps median in-process CPU; 5 reps median subprocess CLI)",
+        "in_process_t1_ms": 28.56,
+        "in_process_t2_ms": 20.71,
+        "in_process_speedup_x": 1.379,
+        "cli_t1_ms": 62.55,
+        "cli_t2_ms": 52.69,
+        "cli_speedup_x": 1.187
+      },
+      "pushdown_notes": [
+        "scripts/verify_primer.py:TOKEN_SCAN_RE & _SLUG_*_RE (T1 precompiled regex FSAs replacing per-call re.findall/re.sub)",
+        "scripts/verify_primer.py:sha256_file & verify (C-level hashlib.file_digest + single-pass file read/hash + cross-file safe_token_cache)"
+      ]
+    },
+    {
+      "batch": "D8",
+      "repo": "response-platos-key-ecosystem",
+      "wave_t0": "W1B",
+      "reaudit_t1": "RA2",
+      "reaudit_t2": "RA_DECOMP_D8",
+      "t0_sha": "64cb92cafadbe9f32c4055eec6ef9f5d677f0c2d",
+      "t1_sha": "3a0f7ad86876017ea0d234dab79d2084f61a9a12",
+      "t2_sha": "b801f3f18d8cb3f2c2d30edc497207a124378c17",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C5_SAFETY_REVERSIBILITY_HYGIENE"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 20,
+        "deletions": 18,
+        "net_lines": 2
+      },
+      "git_t1_to_t2": {
+        "files_changed": 12,
+        "insertions": 995,
+        "deletions": 2368,
+        "net_lines": -1373
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 79.558,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 85.785,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 103,
+        "wall_ms": 54.775,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 5,
+        "raw_loc": 2772,
+        "raw_bytes": 135423,
+        "stripped_loc": 2208,
+        "stripped_bytes": 125833,
+        "nontrivial_funcs": 50,
+        "t0_exact_unique_funcs": 15,
+        "t0_exact_dup_funcs": 35,
+        "t1_alpha_unique_funcs": 15,
+        "t1_alpha_dup_funcs": 35,
+        "drift_outliers_1_of_n": 2
+      },
+      "sieve_t2": {
+        "py_files": 6,
+        "raw_loc": 1181,
+        "raw_bytes": 58764,
+        "stripped_loc": 912,
+        "stripped_bytes": 55917,
+        "nontrivial_funcs": 18,
+        "t0_exact_unique_funcs": 18,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 18,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 1,
+        "raw_loc": -1591,
+        "raw_bytes": -76659,
+        "t0_exact_dup_funcs": -35,
+        "t1_alpha_dup_funcs": -35,
+        "drift_outliers_1_of_n": -2
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 0,
+        "T1_NGRAM_LUT": 1,
+        "T2_LOW_LEVEL_KERNEL": 5,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "hub_and_4_unit_clis_exact_pass": true,
+        "workload": "Full hub + 4-unit verification (101-102 tracked files, 5 reps median subprocess CLI CPU)",
+        "t1_ms": 709.09,
+        "t2_ms": 364.72,
+        "speedup_x": 1.944,
+        "raw_loc_reduction_pct": 57.4,
+        "raw_bytes_reduction_pct": 56.61,
+        "t0_exact_dup_funcs_delta": -35,
+        "drift_outliers_delta": -2
+      },
+      "pushdown_notes": [
+        "scripts/verify_common.py (hoisted 35 exact-duplicate functions across 5 scripts into 1 canonical pure-stdlib T0/T1/T2 core with precompiled regex FSAs and T0 safe-token/prefix/trigram cache)",
+        "flagship/*/scripts/verify_response.py & clusters/*/scripts/verify_response.py (replaced four 551-LOC / 25.5 KB copies with 17-line delegating CLI entrypoints)",
+        "scripts/verify_domain_repo.py (in-process verify_response_unit + ast.parse check + shared single-pass file/hash/leak caches)"
+      ]
+    },
+    {
+      "batch": "D9",
+      "repo": "response-belief-geometry-layer0",
+      "wave_t0": "W1B",
+      "reaudit_t1": "RA2",
+      "reaudit_t2": "RA_DECOMP_D9",
+      "t0_sha": "d45c2c08710dcb0bd14167dfe4a2789942dfa645",
+      "t1_sha": "f22db2daa0f63aa25b74ccdedea015025cbb9168",
+      "t2_sha": "81557355ea8fbf5a228b3adce992169cfb0962a9",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C3_STRATIFIED_LAYER_COST",
+        "C5_SAFETY_REVERSIBILITY_HYGIENE"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 243,
+        "deletions": 7,
+        "net_lines": 236
+      },
+      "git_t1_to_t2": {
+        "files_changed": 5,
+        "insertions": 359,
+        "deletions": 6,
+        "net_lines": 353
+      },
+      "k0_scan_t0": {
+        "fail_count": 1,
+        "warn_count": 0,
+        "total_findings": 1,
+        "rule_counts": {
+          "C5_MISSING_LICENSE": 1
+        },
+        "wall_ms": 11.666,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 11.044,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 13.425,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 2,
+        "raw_loc": 644,
+        "raw_bytes": 30635,
+        "stripped_loc": 368,
+        "stripped_bytes": 20560,
+        "nontrivial_funcs": 21,
+        "t0_exact_unique_funcs": 21,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 21,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 2,
+        "raw_loc": 684,
+        "raw_bytes": 32277,
+        "stripped_loc": 396,
+        "stripped_bytes": 21913,
+        "nontrivial_funcs": 22,
+        "t0_exact_unique_funcs": 22,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 22,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 40,
+        "raw_bytes": 1642,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 1,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 3,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "op_bayes_bdmsm_update_100k_ms": {
+          "t1_python": 369.24,
+          "t2_python": 184.25,
+          "speedup_python": 2.0,
+          "t2_c99_ns_per_tick": 13.0,
+          "speedup_c99_vs_t1_python": 284.0
+        },
+        "quantize_6gon_3bpw_5k_ms": {
+          "t1_python": 395.5,
+          "t2_t1_lut": 181.4,
+          "speedup": 2.18
+        },
+        "rock_sensor_acc_100k_ms": {
+          "t1_python": 19.88,
+          "t2_t1_lut": 13.2,
+          "speedup": 1.51
+        },
+        "bg_t1_to_t3_wall_s": {
+          "t1": 5.2727,
+          "t2": 5.1136
+        },
+        "parity": "Exact match on BG_T1, BG_T2, BG_T3 vs t=1 and sealed results; C99 Toggle-OFF=0.0, max_simplex_err=2.22e-16"
+      },
+      "pushdown_notes": [
+        "Hoisted quantize_6gon_3bpw 64x2 codebook into a read-only 1,024 B T1 LUT (2.18x faster); hoisted rock_sensor_acc onto a 175-entry 1,400 B T1 LUT (1.51x faster); specialized 3-state op_bayes_bdmsm_update scalar unroll (2.00x faster in Python, 283.4x faster in C99 at 13.00 ns/tick); added C99 atlas_op_rock_bayes_update and atlas_op_twin_counterfactual_probe with automated verification in test_belief_isa.c. Exact parity across BG-T1..BG-T4 against sealed results."
+      ]
+    },
+    {
+      "batch": "D9",
+      "repo": "response-neurocrispr-1to4bit-glass",
+      "wave_t0": "W1B",
+      "reaudit_t1": "RA2",
+      "reaudit_t2": "RA_DECOMP_D9",
+      "t0_sha": "426849046fdb7ff5a3e782746d12bbb7212b7fe1",
+      "t1_sha": "45a9f8dfae7c4239603b68887e66360ba2c7f6f9",
+      "t2_sha": "f1a49cf0337a7777840c209ef70ed11d7f607629",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 2,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C3_STRATIFIED_LAYER_COST",
+        "C5_SAFETY_REVERSIBILITY_HYGIENE"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 247,
+        "deletions": 5,
+        "net_lines": 242
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 259,
+        "deletions": 15,
+        "net_lines": 244
+      },
+      "k0_scan_t0": {
+        "fail_count": 1,
+        "warn_count": 0,
+        "total_findings": 1,
+        "rule_counts": {
+          "C5_MISSING_LICENSE": 1
+        },
+        "wall_ms": 17.813,
+        "naive_flagged": false
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 17.441,
+        "naive_flagged": false
+      },
+      "k0_scan_t2": {
+        "files_scanned": 10,
+        "wall_ms": 17.865,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 2,
+        "raw_loc": 970,
+        "raw_bytes": 49422,
+        "stripped_loc": 640,
+        "stripped_bytes": 35513,
+        "nontrivial_funcs": 22,
+        "t0_exact_unique_funcs": 22,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 22,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 2,
+        "raw_loc": 975,
+        "raw_bytes": 49563,
+        "stripped_loc": 641,
+        "stripped_bytes": 35567,
+        "nontrivial_funcs": 22,
+        "t0_exact_unique_funcs": 22,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 22,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 5,
+        "raw_bytes": 141,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 1,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 1
+      },
+      "verified_deltas": {
+        "full_4stage_stress_test_s": {
+          "t1": 19.96,
+          "t2": 18.71,
+          "delta_s": -1.25,
+          "speedup": 1.07
+        },
+        "c99_robot_gate_us_per_tick": {
+          "t1": 0.064,
+          "t2": 0.0605,
+          "violations": 0,
+          "toggle_off": 0.0
+        },
+        "parity": "Bit-exact parity across Test 1, Test 2 (non-timing fields), Test 3, and Test 4 vs t=1"
+      },
+      "pushdown_notes": [
+        "Cached 64x2 FP32 6-gon codebook in T1 LUT (512 B); removed dead 512x512 FP64 Cholesky factorization in g_schur_obc_quantize_linear_6gon; hoisted k-invariant 6-gon quantization + LZMA + forward pass outside the k=1..16 sweep (4/5 fewer full-policy quantizations); removed dead h1_te forward pass and unused rng. C99 Layer-0 robot safety gate verified at atomic T0/T2 floor (0.0605 us/tick, 0 violations, Toggle-OFF=0.0). Full 4-stage benchmark exact parity verified."
+      ]
+    },
+    {
+      "batch": "D9",
+      "repo": "era-01-cuneiform-bronze",
+      "wave_t0": "W3A",
+      "reaudit_t1": "RA7",
+      "reaudit_t2": "RA_DECOMP_D9",
+      "t0_sha": "ad4a44811231bd9e71a5f1c34ab0758f223bf3be",
+      "t1_sha": "ec3b5d0691d41d91f8f2336f1ffb1416df5905a6",
+      "t2_sha": "1c993d8999b0c823cd332c94903a3dbdf26d9ed8",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 54,
+        "deletions": 13,
+        "net_lines": 41
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 97,
+        "deletions": 0,
+        "net_lines": 97
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 4.593,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 4.967,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 15,
+        "wall_ms": 5.054,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 133,
+        "raw_bytes": 4913,
+        "stripped_loc": 93,
+        "stripped_bytes": 4051,
+        "nontrivial_funcs": 5,
+        "t0_exact_unique_funcs": 5,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 5,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 133,
+        "raw_bytes": 4913,
+        "stripped_loc": 93,
+        "stripped_bytes": 4051,
+        "nontrivial_funcs": 5,
+        "t0_exact_unique_funcs": 5,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 5,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "code_changes": "none (SUBSTRATE_DECOMPOSITION.json + SHA256SUMS.txt only)",
+        "parity": "Exact 2/2 unittest parity in 0.005 s"
+      },
+      "pushdown_notes": [
+        "ALREADY_MINIMAL_ATOMIC: 39 LOC pure-stdlib core (erode_lacuna + SHA-256 PREREG verify_era01_evidence), 35 LOC stdlib CLI, 0 third-party dependencies, 0 T3 neural code, 0 AST duplicates. Added SUBSTRATE_DECOMPOSITION.json and regenerated SHA256SUMS.txt (14 -> 15 files)."
+      ]
+    },
+    {
+      "batch": "D9",
+      "repo": "era-02-axial-classical",
+      "wave_t0": "W3A",
+      "reaudit_t1": "RA7",
+      "reaudit_t2": "RA_DECOMP_D9",
+      "t0_sha": "67aa7c047449fca73982f9f069f3abd0cacbf96c",
+      "t1_sha": "7aefde83d30ef3e00d56e9f0dc4a8d5f3c0d5597",
+      "t2_sha": "768a1aa2181af2d288b193e703f57f3b32a1757a",
+      "status_raw": "DECOMPOSED_PUSHED_DOWN",
+      "classification": "PUSHED_DOWN",
+      "sub_classification": "FULL_PUSHDOWN",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 2,
+      "t0_fail_checks": [
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 73,
+        "deletions": 19,
+        "net_lines": 54
+      },
+      "git_t1_to_t2": {
+        "files_changed": 3,
+        "insertions": 126,
+        "deletions": 15,
+        "net_lines": 111
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 5.993,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 6.524,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 15,
+        "wall_ms": 6.646,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 140,
+        "raw_bytes": 5209,
+        "stripped_loc": 99,
+        "stripped_bytes": 4372,
+        "nontrivial_funcs": 7,
+        "t0_exact_unique_funcs": 7,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 7,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 146,
+        "raw_bytes": 5314,
+        "stripped_loc": 105,
+        "stripped_bytes": 4389,
+        "nontrivial_funcs": 6,
+        "t0_exact_unique_funcs": 6,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 6,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 6,
+        "raw_bytes": 105,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "loto_m6_d1024_ms": {
+          "t1": 8.231,
+          "t2": 1.043,
+          "speedup": 7.89
+        },
+        "loto_m32_d1024_ms": {
+          "t1": 181.127,
+          "t2": 4.487,
+          "speedup": 40.37
+        },
+        "parity": "Exact 6-decimal parity verified on m=6 d=1024, m=32 d=1024, zero-vector edge case, and unittest suite"
+      },
+      "pushdown_notes": [
+        "Algebraic pushdown of era02_axial/core.py::loto_kaleidoscope_gain from O(m^2 * dim) with redundant _cos re-normalizations to single-pass O(m * dim) total-sum identity <S - u_h, u_h> / (m - 1) and <S - u_h, u_h> / ||S - u_h||_2; removed redundant _cos helper (total_funcs 7 -> 6); zero external dependencies."
+      ]
+    },
+    {
+      "batch": "D9",
+      "repo": "era-03-manuscript-codex",
+      "wave_t0": "W3A",
+      "reaudit_t1": "RA7",
+      "reaudit_t2": "RA_DECOMP_D9",
+      "t0_sha": "119030f4891d1e54afce8e2687974da7cdcfe4e2",
+      "t1_sha": "ae0687d0cdbae166d461708a9c9adf8cf25a2b16",
+      "t2_sha": "852ea109a70af103ac71dff2150c34e546c676b6",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 60,
+        "deletions": 15,
+        "net_lines": 45
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 97,
+        "deletions": 0,
+        "net_lines": 97
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 4.373,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 5.046,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 15,
+        "wall_ms": 5.133,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 118,
+        "raw_bytes": 4245,
+        "stripped_loc": 76,
+        "stripped_bytes": 3395,
+        "nontrivial_funcs": 5,
+        "t0_exact_unique_funcs": 5,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 5,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 118,
+        "raw_bytes": 4245,
+        "stripped_loc": 76,
+        "stripped_bytes": 3395,
+        "nontrivial_funcs": 5,
+        "t0_exact_unique_funcs": 5,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 5,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "code_changes": "none (SUBSTRATE_DECOMPOSITION.json + SHA256SUMS.txt only)",
+        "parity": "Exact 2/2 unittest parity in 0.005 s"
+      },
+      "pushdown_notes": [
+        "ALREADY_MINIMAL_ATOMIC: 34 LOC pure-stdlib core (single-op stemma_triangle_check + SHA-256 PREREG verify_era03_evidence), 28 LOC stdlib CLI, 0 third-party dependencies, 0 T3 neural code, 0 AST duplicates. Added SUBSTRATE_DECOMPOSITION.json and regenerated SHA256SUMS.txt (14 -> 15 files)."
+      ]
+    },
+    {
+      "batch": "D9",
+      "repo": "era-04-gutenberg-print-horizon",
+      "wave_t0": "W3A",
+      "reaudit_t1": "RA7",
+      "reaudit_t2": "RA_DECOMP_D9",
+      "t0_sha": "955791a916200e3be5a3cab35a4613de422507ce",
+      "t1_sha": "486cc97871bb6d73bd09400e0b88a3f5b71c7a96",
+      "t2_sha": "3732df75f1a256f168091606fe3e48a0c0344037",
+      "status_raw": "ALREADY_MINIMAL_ATOMIC",
+      "classification": "ALREADY_MINIMAL_ATOMIC",
+      "sub_classification": "ALREADY_MINIMAL_ATOMIC",
+      "t0_blind_fails": 1,
+      "t0_blind_warns": 1,
+      "t0_fail_checks": [
+        "C3"
+      ],
+      "t1_blind_fails": 0,
+      "t1_blind_warns": 0,
+      "t1_push_cleared": true,
+      "t2_blind_fails": 0,
+      "t2_blind_warns": 0,
+      "t2_push_cleared": true,
+      "git_t0_to_t1": {
+        "files_changed": 4,
+        "insertions": 92,
+        "deletions": 18,
+        "net_lines": 74
+      },
+      "git_t1_to_t2": {
+        "files_changed": 2,
+        "insertions": 97,
+        "deletions": 0,
+        "net_lines": 97
+      },
+      "k0_scan_t0": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 4.923,
+        "naive_flagged": true
+      },
+      "k0_scan_t1": {
+        "fail_count": 0,
+        "warn_count": 0,
+        "total_findings": 0,
+        "rule_counts": {},
+        "wall_ms": 5.229,
+        "naive_flagged": true
+      },
+      "k0_scan_t2": {
+        "files_scanned": 15,
+        "wall_ms": 5.383,
+        "overall": "PASS",
+        "fail_count": 0,
+        "writable_fail_count": 0,
+        "sealed_0444_fail_count": 0,
+        "warn_count": 0,
+        "rule_counts": {},
+        "writable_fail_rules": {},
+        "sealed_0444_fail_rules": {}
+      },
+      "sieve_t1": {
+        "py_files": 4,
+        "raw_loc": 123,
+        "raw_bytes": 4534,
+        "stripped_loc": 80,
+        "stripped_bytes": 3621,
+        "nontrivial_funcs": 5,
+        "t0_exact_unique_funcs": 5,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 5,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_t2": {
+        "py_files": 4,
+        "raw_loc": 123,
+        "raw_bytes": 4534,
+        "stripped_loc": 80,
+        "stripped_bytes": 3621,
+        "nontrivial_funcs": 5,
+        "t0_exact_unique_funcs": 5,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_unique_funcs": 5,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "sieve_delta_t1_to_t2": {
+        "py_files": 0,
+        "raw_loc": 0,
+        "raw_bytes": 0,
+        "t0_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 0,
+        "drift_outliers_1_of_n": 0
+      },
+      "module_tiers": {
+        "T0_VL_EXACT": 2,
+        "T1_NGRAM_LUT": 0,
+        "T2_LOW_LEVEL_KERNEL": 2,
+        "T3_MINIMAL_NEURAL_RESIDUAL": 0
+      },
+      "verified_deltas": {
+        "code_changes": "none (SUBSTRATE_DECOMPOSITION.json + SHA256SUMS.txt only)",
+        "parity": "Exact 2/2 unittest parity in 0.004 s"
+      },
+      "pushdown_notes": [
+        "ALREADY_MINIMAL_ATOMIC: 38 LOC pure-stdlib core (cone_asymmetry_ratio + SHA-256 PREREG verify_era04_evidence), 28 LOC stdlib CLI, 0 third-party dependencies, 0 T3 neural code, 0 AST duplicates. Added SUBSTRATE_DECOMPOSITION.json and regenerated SHA256SUMS.txt (14 -> 15 files)."
+      ]
+    }
+  ]
+}
