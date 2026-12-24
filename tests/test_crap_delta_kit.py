@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
+from atlas_crap_delta.ast_sieve import sieve_directory, strip_python_source
 from atlas_crap_delta.crap_filter import naive_grep_baseline_dir, scan_directory
 from atlas_crap_delta.crap_generator import evaluate_detector_on_mutations
 
@@ -95,6 +96,41 @@ class TestAtlasCrapDeltaKit(unittest.TestCase):
             self.assertEqual(rep["mutations_tested"], 3)
             self.assertEqual(rep["mutations_killed_by_k0"], 3)
             self.assertEqual(rep["k0_mutation_kill_rate"], 1.0)
+
+    def test_04_ast_sieve_strips_comments_dedups_and_catches_drift(self) -> None:
+        stripped = strip_python_source('"""Docstring."""\n# comment\ndef f(x):\n    """inner"""\n    return x + 1\n')
+        self.assertNotIn("Docstring", stripped)
+        self.assertNotIn("# comment", stripped)
+        self.assertIn("return x + 1", stripped)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            # 4 identical copies + 1 drifted copy of a nontrivial helper + 1 alpha-renamed twin
+            body_ok = (
+                'def repeat_kv(hidden_states, n_rep):\n'
+                '    """Massive docstring\n    line2\n    line3\n    """\n'
+                '    # comment\n'
+                '    b, h, s, d = hidden_states.shape\n'
+                '    if n_rep == 1:\n'
+                '        return hidden_states\n'
+                '    x = hidden_states[:, :, None, :, :].expand(b, h, n_rep, s, d)\n'
+                '    return x.reshape(b, h * n_rep, s, d)\n'
+            )
+            body_drift = body_ok.replace("h * n_rep", "h + n_rep")
+            body_alpha = body_ok.replace("hidden_states", "tensor_in").replace("n_rep", "factor")
+            for i in range(4):
+                (root / f"m{i}.py").write_text(body_ok, encoding="utf-8")
+            (root / "m_drift.py").write_text(body_drift, encoding="utf-8")
+            (root / "m_alpha.py").write_text(body_alpha, encoding="utf-8")
+
+            rep = sieve_directory(root, min_ast_nodes=20, compute_alpha=True)
+            self.assertFalse(rep["certifies_zero_unknowns"])
+            self.assertGreater(rep["loc_cut_pct"], 30.0)
+            self.assertEqual(rep["nontrivial_funcs"], 6)
+            self.assertEqual(rep["t0_exact_unique_funcs"], 3)  # ok, drift, alpha
+            self.assertEqual(rep["t1_alpha_unique_funcs"], 2)  # ok==alpha collapsed!
+            self.assertEqual(len(rep["drift_outliers_1_of_n"]), 1)
+            self.assertEqual(rep["drift_outliers_1_of_n"][0]["func_name"], "repeat_kv")
 
 
 if __name__ == "__main__":

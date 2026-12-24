@@ -38,7 +38,7 @@ A from-zero, zero-dependency Python standard library (`>= 3.10`, `0` external pa
 ### 3. Reversed-Diff Mutation Generator (`HELD_OUT`, `30` Real Injected Mutations)
 
 - **Tested:** `30` single-file reversed mutations (`new_sha -> old_sha`) across `ComfyUI-Platonic-Nodes` (`7`), `atlas-ears` (`6`), `platonic-tts` (`4`), `meredith-entropy-spec-draft` (`6`), and `platos-marketplace` (`7`), with `0` clean-control FAILs on all `5` repos (`wall_ms = 99.7..2,417.0 ms`).
-- **Outcome:** `k=0` killed **`8 / 30` (`26.7%`)** mechanical mutations (missing/stub `LICENSE`, `/home/` leaks, hype words); **`22 / 30` (`73.3%`)** escaped `k=0` and form an authentic semantic red-team suite (e.g., reverting nats-to-bits fixes, synthetic demo labels, `SO(4)` math-washing removals, or hidden `FLOP` disclosures).
+- **Outcome:** `k=0` killed **`8 / 30` (`26.7%`)** mechanical mutations (`C5_STUB_LICENSE`: 3, `C5_HOME_PATH_LEAK`: 3, `C2_MISSING_UNKNOWNS_DISCLOSURE`: 2; `0` hype-adjective or missing-license hits in that sample); **`22 / 30` (`73.3%`)** escaped `k=0` and form an authentic semantic red-team suite (e.g., reverting nats-to-bits fixes, synthetic demo labels, `SO(4)` math-washing removals, or hidden `FLOP` disclosures).
 
 ---
 
