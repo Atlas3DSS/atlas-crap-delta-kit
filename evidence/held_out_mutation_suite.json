@@ -1,0 +1,511 @@
+{
+  "schema": "atlas_crap_mutation_suite/v1",
+  "certifies_zero_unknowns": false,
+  "split": "HELD_OUT_ONLY",
+  "total_mutations": 30,
+  "total_killed_k0": 8,
+  "total_semantic_escaped": 22,
+  "runs": [
+    {
+      "schema": "atlas_crap_mutation_generator_report/v1",
+      "certifies_zero_unknowns": false,
+      "repo": "ComfyUI-Platonic-Nodes",
+      "old_sha": "422b46ba4521",
+      "new_sha": "3b4e588ba2c8",
+      "clean_control": {
+        "overall": "PASS",
+        "fail_count": 0,
+        "total_findings": 0
+      },
+      "mutations_tested": 7,
+      "mutations_killed_by_k0": 3,
+      "k0_mutation_kill_rate": 0.4286,
+      "semantic_escaped_mutations": 4,
+      "wall_ms": 2417.003,
+      "cases": [
+        {
+          "repo": "ComfyUI-Platonic-Nodes",
+          "old_sha": "422b46ba4521",
+          "new_sha": "3b4e588ba2c8",
+          "rel_path": "LICENSE",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -11146,
+          "clean_total": 0,
+          "mutated_total": 1,
+          "delta_findings": 1,
+          "detected_by_k0": true,
+          "new_rules": [
+            "C5_STUB_LICENSE"
+          ]
+        },
+        {
+          "repo": "ComfyUI-Platonic-Nodes",
+          "old_sha": "422b46ba4521",
+          "new_sha": "3b4e588ba2c8",
+          "rel_path": "README.md",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -1137,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "ComfyUI-Platonic-Nodes",
+          "old_sha": "422b46ba4521",
+          "new_sha": "3b4e588ba2c8",
+          "rel_path": "demos/radio_tuner_ui.html",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -1601,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "ComfyUI-Platonic-Nodes",
+          "old_sha": "422b46ba4521",
+          "new_sha": "3b4e588ba2c8",
+          "rel_path": "demos/run_all_node_demos.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -856,
+          "clean_total": 0,
+          "mutated_total": 1,
+          "delta_findings": 1,
+          "detected_by_k0": true,
+          "new_rules": [
+            "C5_HOME_PATH_LEAK"
+          ]
+        },
+        {
+          "repo": "ComfyUI-Platonic-Nodes",
+          "old_sha": "422b46ba4521",
+          "new_sha": "3b4e588ba2c8",
+          "rel_path": "manifests/hf_models.json",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -180,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "ComfyUI-Platonic-Nodes",
+          "old_sha": "422b46ba4521",
+          "new_sha": "3b4e588ba2c8",
+          "rel_path": "nodes_v3.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -40,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "ComfyUI-Platonic-Nodes",
+          "old_sha": "422b46ba4521",
+          "new_sha": "3b4e588ba2c8",
+          "rel_path": "tests/test_comfyui_platonic_v3.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -346,
+          "clean_total": 0,
+          "mutated_total": 1,
+          "delta_findings": 1,
+          "detected_by_k0": true,
+          "new_rules": [
+            "C5_HOME_PATH_LEAK"
+          ]
+        }
+      ]
+    },
+    {
+      "schema": "atlas_crap_mutation_generator_report/v1",
+      "certifies_zero_unknowns": false,
+      "repo": "atlas-ears",
+      "old_sha": "8154ae8d6130",
+      "new_sha": "089073f6d17a",
+      "clean_control": {
+        "overall": "PASS",
+        "fail_count": 0,
+        "total_findings": 0
+      },
+      "mutations_tested": 6,
+      "mutations_killed_by_k0": 3,
+      "k0_mutation_kill_rate": 0.5,
+      "semantic_escaped_mutations": 3,
+      "wall_ms": 135.343,
+      "cases": [
+        {
+          "repo": "atlas-ears",
+          "old_sha": "8154ae8d6130",
+          "new_sha": "089073f6d17a",
+          "rel_path": "ACKNOWLEDGEMENTS.md",
+          "mutation_kind": "delete_added_file",
+          "bytes_delta": -1929,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "atlas-ears",
+          "old_sha": "8154ae8d6130",
+          "new_sha": "089073f6d17a",
+          "rel_path": "LICENSE",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -11146,
+          "clean_total": 0,
+          "mutated_total": 1,
+          "delta_findings": 1,
+          "detected_by_k0": true,
+          "new_rules": [
+            "C5_STUB_LICENSE"
+          ]
+        },
+        {
+          "repo": "atlas-ears",
+          "old_sha": "8154ae8d6130",
+          "new_sha": "089073f6d17a",
+          "rel_path": "README.md",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -5823,
+          "clean_total": 0,
+          "mutated_total": 1,
+          "delta_findings": 1,
+          "detected_by_k0": true,
+          "new_rules": [
+            "C2_MISSING_UNKNOWNS_DISCLOSURE"
+          ]
+        },
+        {
+          "repo": "atlas-ears",
+          "old_sha": "8154ae8d6130",
+          "new_sha": "089073f6d17a",
+          "rel_path": "atlas_ears/aligner_4atom.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -747,
+          "clean_total": 0,
+          "mutated_total": 3,
+          "delta_findings": 3,
+          "detected_by_k0": true,
+          "new_rules": [
+            "C5_HOME_PATH_LEAK"
+          ]
+        },
+        {
+          "repo": "atlas-ears",
+          "old_sha": "8154ae8d6130",
+          "new_sha": "089073f6d17a",
+          "rel_path": "atlas_ears/vad_0ml.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -199,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "atlas-ears",
+          "old_sha": "8154ae8d6130",
+          "new_sha": "089073f6d17a",
+          "rel_path": "tests/test_atlas_ears.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -260,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        }
+      ]
+    },
+    {
+      "schema": "atlas_crap_mutation_generator_report/v1",
+      "certifies_zero_unknowns": false,
+      "repo": "platonic-tts",
+      "old_sha": "322571efeee7",
+      "new_sha": "9ad31038e58e",
+      "clean_control": {
+        "overall": "PASS",
+        "fail_count": 0,
+        "total_findings": 0
+      },
+      "mutations_tested": 4,
+      "mutations_killed_by_k0": 2,
+      "k0_mutation_kill_rate": 0.5,
+      "semantic_escaped_mutations": 2,
+      "wall_ms": 109.477,
+      "cases": [
+        {
+          "repo": "platonic-tts",
+          "old_sha": "322571efeee7",
+          "new_sha": "9ad31038e58e",
+          "rel_path": "ACKNOWLEDGEMENTS.md",
+          "mutation_kind": "delete_added_file",
+          "bytes_delta": -2420,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "platonic-tts",
+          "old_sha": "322571efeee7",
+          "new_sha": "9ad31038e58e",
+          "rel_path": "LICENSE",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -11146,
+          "clean_total": 0,
+          "mutated_total": 1,
+          "delta_findings": 1,
+          "detected_by_k0": true,
+          "new_rules": [
+            "C5_STUB_LICENSE"
+          ]
+        },
+        {
+          "repo": "platonic-tts",
+          "old_sha": "322571efeee7",
+          "new_sha": "9ad31038e58e",
+          "rel_path": "README.md",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -4971,
+          "clean_total": 0,
+          "mutated_total": 1,
+          "delta_findings": 1,
+          "detected_by_k0": true,
+          "new_rules": [
+            "C2_MISSING_UNKNOWNS_DISCLOSURE"
+          ]
+        },
+        {
+          "repo": "platonic-tts",
+          "old_sha": "322571efeee7",
+          "new_sha": "9ad31038e58e",
+          "rel_path": "tests/test_platonic_tts.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -319,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        }
+      ]
+    },
+    {
+      "schema": "atlas_crap_mutation_generator_report/v1",
+      "certifies_zero_unknowns": false,
+      "repo": "meredith-entropy-spec-draft",
+      "old_sha": "98fba7612ab4",
+      "new_sha": "6041d3a2717b",
+      "clean_control": {
+        "overall": "PASS",
+        "fail_count": 0,
+        "total_findings": 0
+      },
+      "mutations_tested": 6,
+      "mutations_killed_by_k0": 0,
+      "k0_mutation_kill_rate": 0.0,
+      "semantic_escaped_mutations": 6,
+      "wall_ms": 99.701,
+      "cases": [
+        {
+          "repo": "meredith-entropy-spec-draft",
+          "old_sha": "98fba7612ab4",
+          "new_sha": "6041d3a2717b",
+          "rel_path": "AGENT.md",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -156,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "meredith-entropy-spec-draft",
+          "old_sha": "98fba7612ab4",
+          "new_sha": "6041d3a2717b",
+          "rel_path": "CENTAUR.md",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -1783,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "meredith-entropy-spec-draft",
+          "old_sha": "98fba7612ab4",
+          "new_sha": "6041d3a2717b",
+          "rel_path": "README.md",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -2119,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "meredith-entropy-spec-draft",
+          "old_sha": "98fba7612ab4",
+          "new_sha": "6041d3a2717b",
+          "rel_path": "meredith_spec_draft/cli.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -76,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "meredith-entropy-spec-draft",
+          "old_sha": "98fba7612ab4",
+          "new_sha": "6041d3a2717b",
+          "rel_path": "meredith_spec_draft/core.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -1049,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "meredith-entropy-spec-draft",
+          "old_sha": "98fba7612ab4",
+          "new_sha": "6041d3a2717b",
+          "rel_path": "tests/test_meredith_spec_draft.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -496,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        }
+      ]
+    },
+    {
+      "schema": "atlas_crap_mutation_generator_report/v1",
+      "certifies_zero_unknowns": false,
+      "repo": "platos-marketplace",
+      "old_sha": "407ca2845817",
+      "new_sha": "dcc4969564d8",
+      "clean_control": {
+        "overall": "PASS",
+        "fail_count": 0,
+        "total_findings": 0
+      },
+      "mutations_tested": 7,
+      "mutations_killed_by_k0": 0,
+      "k0_mutation_kill_rate": 0.0,
+      "semantic_escaped_mutations": 7,
+      "wall_ms": 174.696,
+      "cases": [
+        {
+          "repo": "platos-marketplace",
+          "old_sha": "407ca2845817",
+          "new_sha": "dcc4969564d8",
+          "rel_path": "README.md",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -2760,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "platos-marketplace",
+          "old_sha": "407ca2845817",
+          "new_sha": "dcc4969564d8",
+          "rel_path": "docs/app.js",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -496,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "platos-marketplace",
+          "old_sha": "407ca2845817",
+          "new_sha": "dcc4969564d8",
+          "rel_path": "docs/index.html",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -308,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "platos-marketplace",
+          "old_sha": "407ca2845817",
+          "new_sha": "dcc4969564d8",
+          "rel_path": "docs/marketplace_data.json",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -239,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "platos-marketplace",
+          "old_sha": "407ca2845817",
+          "new_sha": "dcc4969564d8",
+          "rel_path": "platos_marketplace/__init__.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -60,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "platos-marketplace",
+          "old_sha": "407ca2845817",
+          "new_sha": "dcc4969564d8",
+          "rel_path": "platos_marketplace/primitives.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -4585,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        },
+        {
+          "repo": "platos-marketplace",
+          "old_sha": "407ca2845817",
+          "new_sha": "dcc4969564d8",
+          "rel_path": "tests/test_marketplace.py",
+          "mutation_kind": "revert_modified_file",
+          "bytes_delta": -824,
+          "clean_total": 0,
+          "mutated_total": 0,
+          "delta_findings": 0,
+          "detected_by_k0": false,
+          "new_rules": []
+        }
+      ]
+    }
+  ]
+}
